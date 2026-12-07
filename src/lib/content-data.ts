@@ -62,6 +62,7 @@ export interface Industry {
 export const industries: Industry[] = [
   {
     id: "corporate-offices",
+    page: "/industries/corporate-offices/",
     icon: "building",
     name: "Corporate Offices",
     group: "institutions",
@@ -71,6 +72,7 @@ export const industries: Industry[] = [
   },
   {
     id: "government-public-sector",
+    page: "/industries/government-public-sector/",
     icon: "shield",
     name: "Government & Public Sector",
     group: "institutions",
@@ -80,6 +82,7 @@ export const industries: Industry[] = [
   },
   {
     id: "hotels-hospitality",
+    page: "/industries/hospitality/",
     icon: "sparkle",
     name: "Hotels & Hospitality",
     group: "institutions",
@@ -107,6 +110,7 @@ export const industries: Industry[] = [
   },
   {
     id: "logistics-transport",
+    page: "/industries/logistics-transport/",
     icon: "truck",
     name: "Logistics & Transport",
     group: "operations",
@@ -126,6 +130,7 @@ export const industries: Industry[] = [
   },
   {
     id: "construction",
+    page: "/industries/construction/",
     icon: "hardhat",
     name: "Construction",
     group: "operations",
@@ -135,6 +140,7 @@ export const industries: Industry[] = [
   },
   {
     id: "industrial-facilities",
+    page: "/industries/industrial-facilities/",
     icon: "factory",
     name: "Industrial Facilities",
     group: "operations",
