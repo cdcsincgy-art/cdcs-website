@@ -9,11 +9,11 @@ export const siteConfig = {
   companyNameAmpersand: "Capital Detailing & Cleaning Services Inc.",
   brandName: "CDCS Inc.",
   brandShort: "CDCS",
-  tagline: "Professional Cleaning. Powerful Results.",
+  tagline: "Operational Excellence. Institutional Standards.",
   // Business open date, confirmed by management (GBP "opening date").
   foundingDate: "2022-09-01",
   description:
-    "CDCS Inc. provides commercial and janitorial cleaning, pressure washing, fleet washing, mobile detailing, and facility cleaning in Georgetown and across Guyana.",
+    "CDCS Inc. provides soft facilities management, industrial and commercial cleaning, janitorial services, fleet cleaning, grounds maintenance and specialized cleaning in Georgetown and across Guyana.",
   // Canonical origin for the site. Must exactly match the primary domain
   // configured in Vercel (www is primary; the bare apex 308-redirects to it).
   // Used for canonical URLs, Open Graph, sitemap, robots, and JSON-LD.
