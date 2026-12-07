@@ -46,7 +46,7 @@ export function ProjectImage({
           height={image.height}
           loading={loading}
           fetchPriority={fetchPriority}
-          decoding="async"
+          decoding={priority ? "auto" : "async"}
           className={className}
           style={image.focus ? { objectPosition: image.focus } : undefined}
         />
