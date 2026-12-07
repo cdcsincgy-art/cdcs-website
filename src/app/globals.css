@@ -48,14 +48,12 @@
   --color-accent-400: var(--color-accent-400);
   --color-accent-100: var(--color-accent-100);
 
-  /* --font-barlow / --font-source-sans are set by next/font in layout.tsx. */
-  --font-sans: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-barlow), var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  /* Modern, locally bundled corporate typography. */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Barlow ships in 500/600 only (layout.tsx). With weight synthesis off, text
-   in Barlow marked bold or extrabold renders in true semibold instead of a
-   smeared faux-bold. Source Sans 3 is variable, so body weights are real. */
+/* Use real font weights, never synthetic bold. */
 html {
   font-synthesis-weight: none;
 }
@@ -68,6 +66,7 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
+  letter-spacing: -0.025em;
 }
 
 /* Utility: diagonal-safe container width used across sections */
@@ -714,3 +713,8 @@ main:has(.section-navigator) [data-section-stop] { scroll-margin-top: calc(var(-
 @media (prefers-reduced-motion: reduce) {
   .scroll-progress { display:none; }
 }
+
+/* Keep large modern headings readable on compact screens. */
+main h1, main h2 { text-wrap: balance; }
+main h1 { letter-spacing: -0.035em; }
+input, textarea, select, button { font-family: inherit; }
