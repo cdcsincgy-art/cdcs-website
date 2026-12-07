@@ -41,6 +41,10 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   keywords: [
+    "facilities management Guyana",
+    "industrial cleaning Guyana",
+    "onshore industrial cleaning Guyana",
+    "corporate cleaning contractor Guyana",
     "commercial cleaning Guyana",
     "cleaning company Guyana",
     "janitorial services Guyana",
