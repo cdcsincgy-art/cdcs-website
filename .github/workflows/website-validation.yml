@@ -32,6 +32,10 @@ jobs:
           test -f out/procurement/index.html
           test -f out/procurement/capability-profile/index.html
           test -f out/hse-quality/index.html
+          test -s out/documents/cdcs-public-capability-profile.pdf
+          test -s out/documents/cdcs-public-hse-quality-overview.pdf
+          grep -q '/documents/cdcs-public-capability-profile.pdf' out/procurement/index.html
+          grep -q '/documents/cdcs-public-hse-quality-overview.pdf' out/hse-quality/index.html
           test -f out/procurement/buyers-guide/index.html
           for sector in corporate-offices government-public-sector hospitality logistics-transport construction industrial-facilities; do
             test -f "out/industries/$sector/index.html" || exit 1
