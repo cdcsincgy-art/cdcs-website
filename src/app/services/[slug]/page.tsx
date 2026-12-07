@@ -1,3 +1,4 @@
+import { VisualProjectStrip } from "@/components/gallery/VisualProjectStrip";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -17,7 +18,6 @@ import {
   serviceHeroImage,
   serviceGalleryImages,
   categoryForService,
-  categoryLabel,
   projectImageByFile,
   projectImagePath,
 } from "@/lib/project-images";
@@ -265,6 +265,8 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
           )}
         </div>
       </section>
+
+      <section id="service-photos" className="bg-slate-50 py-10 sm:py-14 text-navy-900"><div className="container-page"><VisualProjectStrip images={gallery.length?gallery:relatedWork} title={gallery.length?service.title+" — Project photos":galleryFallback.title}/>{!gallery.length&&<p className="mt-3 text-sm text-slate-600">{galleryFallback.description}</p>}<Link href="/our-work/" className="mt-4 inline-flex min-h-11 items-center font-semibold text-brand-600 hover:underline">Explore the complete project gallery →</Link></div></section>
 
       {/* ================= OVERVIEW ================= */}
       {service.overview && service.overview.length > 0 && (
@@ -1240,84 +1242,6 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                 </ul>
               </div>
             )}
-          </div>
-        </section>
-      )}
-
-      {/* ================= RECENT WORK ================= */}
-      {gallery.length > 0 ? (
-        <section className="relative overflow-hidden bg-navy-950 py-16 sm:py-24">
-          <div className="pointer-events-none absolute inset-0 parallax-bg bg-grid-dark opacity-40" aria-hidden />
-          <div className="container-page relative">
-            <SectionHeading
-              eyebrow="Our Work"
-              title={`${service.title} — Recent Projects`}
-              description="Photos from real CDCS Inc. jobs. More on the Our Work page."
-              light
-            />
-            <div className="mt-10 gap-4 sm:columns-2 lg:columns-3">
-              {gallery.map((image) => (
-                <figure
-                  key={image.file}
-                  className="group relative mb-4 break-inside-avoid overflow-hidden rounded-xl border border-white/10 [&_img]:block [&_img]:w-full"
-                >
-                  <ProjectImage image={image} className="w-full" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" />
-                  <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950 via-navy-950/65 to-transparent p-4 pt-12">
-                    {image.beforeAfter && (
-                      <span className="mr-2 inline-block rounded bg-accent-500 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-navy-950">
-                        Before / After
-                      </span>
-                    )}
-                    <span className="text-sm font-medium leading-snug text-white">{image.caption}</span>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-            <div className="mt-8">
-              <Button
-                href={`/our-work/#${service.slug}`}
-                variant="outline"
-                size="md"
-                icon={<IconArrowRight className="h-4 w-4" />}
-              >
-                See more of our work
-              </Button>
-            </div>
-          </div>
-        </section>
-      ) : (
-        <section className="relative overflow-hidden bg-navy-950 py-16 sm:py-24">
-          <div className="pointer-events-none absolute inset-0 parallax-bg bg-grid-dark opacity-40" aria-hidden />
-          <div className="container-page relative">
-            <SectionHeading
-              eyebrow="Our Work"
-              title={galleryFallback.title}
-              description={galleryFallback.description}
-              light
-            />
-            <div className="mt-10 grid gap-4 sm:grid-cols-3">
-              {relatedWork.map((image) => (
-                <figure
-                  key={image.file}
-                  className="group relative overflow-hidden rounded-xl border border-white/10 bg-navy-900"
-                >
-                  <div className="aspect-[4/5] overflow-hidden">
-                    <ProjectImage image={image} className="h-full w-full object-cover" />
-                  </div>
-                  <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950 via-navy-950/65 to-transparent p-4 pt-12">
-                    <span className="inline-block rounded bg-accent-500 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-navy-950">
-                      {categoryLabel(image)}
-                    </span>
-                    <p className="mt-2 text-sm font-medium leading-snug text-white">{image.caption}</p>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-            <div className="mt-8">
-              <Button href="/our-work/" variant="outline" size="md" icon={<IconArrowRight className="h-4 w-4" />}>
-                View Our Work
-              </Button>
-            </div>
           </div>
         </section>
       )}

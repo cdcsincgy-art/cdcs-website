@@ -38,20 +38,20 @@ export function ServiceCard({
   return (
     <Link
       href={`/services/${service.slug}/`}
-      className="group relative flex h-full items-start gap-4 overflow-hidden rounded-xl border border-slate-200 bg-white p-3 shadow-sm transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-navy-900/20 hover:shadow-xl hover:shadow-navy-900/10 focus-visible:-translate-y-1 focus-visible:shadow-xl focus-visible:shadow-navy-900/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 active:translate-y-0 sm:flex-col sm:items-stretch sm:gap-0 sm:p-0"
+      className="group relative flex h-full flex-col items-stretch gap-0 overflow-hidden rounded-xl border border-slate-200 bg-white p-0 shadow-sm transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-navy-900/20 hover:shadow-xl hover:shadow-navy-900/10 focus-visible:-translate-y-1 focus-visible:shadow-xl focus-visible:shadow-navy-900/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 active:translate-y-0 sm:flex-col sm:items-stretch sm:gap-0 sm:p-0"
     >
       {/* Photo: a square thumbnail on phones, a full-width banner from sm. */}
       <div
-        className={`relative shrink-0 overflow-hidden rounded-lg bg-navy-950 sm:rounded-none ${
+        className={`relative shrink-0 overflow-hidden bg-navy-950 ${
           feature
-            ? `h-20 w-20 sm:aspect-[16/10] sm:h-auto sm:w-full ${wide ? "lg:aspect-[21/9]" : ""}` : "h-16 w-16 sm:aspect-[16/9] sm:h-auto sm:w-full"
+            ? `aspect-[16/10] w-full ${wide ? "lg:aspect-[21/9]" : ""}` : "aspect-[16/9] w-full"
         }`}
       >
         {image ? (
           <div aria-hidden className="parallax-media">
             <ProjectImage
               image={{ ...image, alt: "" }}
-              sizes={feature ? "(min-width: 1024px) 400px, (min-width: 640px) 50vw, 80px" : "(min-width: 1024px) 300px, (min-width: 640px) 50vw, 64px"}
+              sizes={feature ? "(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" : "(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw"}
               className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06] group-focus-visible:scale-[1.06]"
             />
           </div>
@@ -79,7 +79,7 @@ export function ServiceCard({
         )}
       </div>
 
-      <div className="flex min-w-0 flex-1 flex-col sm:p-5 lg:p-6">
+      <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5 lg:p-6">
         <span className="hidden text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500 sm:inline">
           {service.category}
         </span>
@@ -93,12 +93,12 @@ export function ServiceCard({
         <p className="mt-1 line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600 sm:mt-2 sm:line-clamp-none">
           {service.shortDescription}
         </p>
-        <span className="mt-5 hidden items-center gap-1.5 text-sm font-semibold text-brand-600 transition-colors group-hover:text-brand-700 sm:inline-flex">
+        <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 transition-colors group-hover:text-brand-700 sm:inline-flex">
           View service
           <IconArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-focus-visible:translate-x-1" />
         </span>
       </div>
-      <IconArrowRight aria-hidden className="mt-1 h-4 w-4 shrink-0 self-center text-brand-600 transition-transform group-active:translate-x-0.5 sm:hidden" />
+
       {/* Accent rule along the top edge on hover/focus. */}
       <span
         aria-hidden
