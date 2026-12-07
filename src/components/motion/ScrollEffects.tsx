@@ -18,6 +18,7 @@ import { ACTION_BAR_HIDDEN_ON } from "@/components/MobileActionBar";
 export function ScrollEffects() {
   const pathname = usePathname() ?? "/";
   const sentinel = useRef<HTMLDivElement>(null);
+  const progress = useRef<HTMLDivElement>(null);
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
@@ -41,6 +42,26 @@ export function ScrollEffects() {
     };
   }, []);
 
+  // Older Safari and other browsers without CSS scroll timelines use one
+  // passive listener and at most one frame update, without React re-renders.
+  useEffect(()=>{
+    if(CSS.supports("animation-timeline: scroll()"))return;
+    let frame=0;
+    const update=()=>{
+      frame=0;
+      const root=document.documentElement;
+      const max=root.scrollHeight-window.innerHeight;
+      progress.current?.style.setProperty("--scroll-fraction",String(max>0?Math.max(0,Math.min(1,window.scrollY/max)):0));
+    };
+    const schedule=()=>{if(!frame)frame=requestAnimationFrame(update);};
+    schedule();
+    window.addEventListener("scroll",schedule,{passive:true});
+    window.addEventListener("resize",schedule,{passive:true});
+    const observer=typeof ResizeObserver==="undefined"?null:new ResizeObserver(schedule);
+    observer?.observe(document.body);
+    return()=>{window.removeEventListener("scroll",schedule);window.removeEventListener("resize",schedule);observer?.disconnect();if(frame)cancelAnimationFrame(frame);};
+  },[pathname]);
+
   // Pages without the mobile action bar get the button lower on phones.
   const noActionBar = ACTION_BAR_HIDDEN_ON.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 
@@ -62,7 +83,7 @@ export function ScrollEffects() {
         aria-hidden
         className="pointer-events-none absolute left-0 top-0 h-2 w-px"
       />
-      <div aria-hidden className="scroll-progress" />
+      <div ref={progress} aria-hidden className="scroll-progress" />
       <button
         type="button"
         onClick={toTop}

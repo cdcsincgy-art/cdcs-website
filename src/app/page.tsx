@@ -1,3 +1,4 @@
+import { SectionNavigator } from "@/components/motion/SectionNavigator";
 import { VisualProjectStrip } from "@/components/gallery/VisualProjectStrip";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -324,10 +325,11 @@ export default function HomePage() {
 
       <section className="border-b border-slate-200 bg-white py-12 sm:py-16"><div className="container-page flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between"><div><p className="mb-2 text-xs font-bold uppercase tracking-widest text-brand-600">Corporate procurement</p><h2 className="font-heading text-3xl font-semibold text-navy-900">Evaluate CDCS as a Supplier</h2><p className="mt-3 max-w-2xl text-slate-600">Review credentials, capabilities, HSE and quality information, or invite CDCS to your next procurement exercise.</p></div><Button href="/procurement/" variant="primary" size="lg">Procurement Resource Centre</Button></div></section>
 
+      <SectionNavigator sections={[{id:"capability-divisions",label:"Capabilities"},{id:"what-we-do",label:"Services"},{id:"home-industries",label:"Industries"},{id:"home-projects",label:"Our work"},{id:"home-process",label:"Our process"}]}/>
       <CapabilityDivisions />
 
       {/* ================= WHAT WE DO / SERVICES ================= */}
-      <section id="what-we-do" className="bg-white py-20 sm:py-28">
+      <section id="what-we-do" data-section-stop className="bg-white py-20 sm:py-28">
         <div className="container-page">
           <div className="grid gap-6 lg:grid-cols-[minmax(0,34rem)_1fr] lg:items-end lg:gap-16">
             <SectionHeading
@@ -496,7 +498,7 @@ export default function HomePage() {
       </section>
 
       {/* ================= INDUSTRIES (dark, textured) ================= */}
-      <section className="relative overflow-hidden bg-navy-950 py-20 sm:py-28">
+      <section id="home-industries" data-section-stop className="relative overflow-hidden bg-navy-950 py-20 sm:py-28">
         <div className="pointer-events-none absolute inset-0 parallax-bg bg-grid-dark opacity-50" aria-hidden />
         <div className="container-page relative">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
@@ -565,7 +567,7 @@ export default function HomePage() {
       </section>
 
       {/* ================= OUR WORK (editorial) ================= */}
-      <section className="bg-white py-20 sm:py-28">
+      <section id="home-projects" data-section-stop className="bg-white py-20 sm:py-28">
         <div className="container-page">
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <SectionHeading
@@ -614,7 +616,7 @@ export default function HomePage() {
       </section>
 
       {/* ================= HOW IT WORKS (timeline) ================= */}
-      <section className="border-t-2 border-accent-500/70 bg-slate-50 py-20 sm:py-28">
+      <section id="home-process" data-section-stop className="border-t-2 border-accent-500/70 bg-slate-50 py-20 sm:py-28">
         <div className="container-page">
           <SectionHeading
             eyebrow="How It Works"

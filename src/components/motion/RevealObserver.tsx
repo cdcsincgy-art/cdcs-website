@@ -3,7 +3,7 @@
 import { useLayoutEffect } from "react";
 import { usePathname } from "next/navigation";
 
-const SELECTOR = "[data-reveal]";
+const SELECTOR = "[data-reveal], [data-scroll-entry]";
 
 /**
  * Drives the `data-reveal` entrance animations (styles in globals.css) with
@@ -35,6 +35,7 @@ export function RevealObserver() {
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
+          if(entry.target.hasAttribute("data-scroll-entry")) entry.target.classList.add("scroll-entered");
           entry.target.classList.add("is-revealed");
           io.unobserve(entry.target);
         }
@@ -44,7 +45,7 @@ export function RevealObserver() {
 
     const track = (el: Element) => {
       if (el.classList.contains("is-revealed") || el.classList.contains("is-shown")) return;
-      if (firstRun) {
+      if (firstRun || el.hasAttribute("data-scroll-entry")) {
         const r = el.getBoundingClientRect();
         if (r.bottom > 0 && r.top < window.innerHeight && r.height > 0) {
           el.classList.add("is-shown");
@@ -61,8 +62,8 @@ export function RevealObserver() {
       for (const m of mutations) {
         m.addedNodes.forEach((node) => {
           if (!(node instanceof Element)) return;
-          if (node.matches(SELECTOR)) io.observe(node);
-          node.querySelectorAll(SELECTOR).forEach((el) => io.observe(el));
+          if (node.matches(SELECTOR)) track(node);
+          node.querySelectorAll(SELECTOR).forEach(track);
         });
       }
     });

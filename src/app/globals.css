@@ -690,3 +690,27 @@ html[data-scrolled] .site-header {
     }
   }
 }
+
+/* Progressive scroll enhancement: content is never hidden before it enters. */
+.section-navigator { top: calc(var(--header-offset) - 1rem); }
+.section-navigator [data-section-nav-row] { scrollbar-width: thin; }
+main:has(.section-navigator) [data-section-stop] { scroll-margin-top: calc(var(--header-offset) + 4rem); }
+.scroll-progress { height: 4px; }
+@supports not (animation-timeline: scroll()) {
+  .scroll-progress { display:block; position:fixed; inset:0 0 auto 0; z-index:60; pointer-events:none; background:var(--color-accent-500); transform-origin:left center; transform:scaleX(var(--scroll-fraction,0)); }
+}
+@keyframes cdcs-scroll-arrival { from { opacity:.72; transform:translateY(23px); } to { opacity:1; transform:translateY(0); } }
+@keyframes cdcs-photo-arrival { from { scale:1.075; } to { scale:1; } }
+@keyframes cdcs-photo-drift { from { scale:1.08; translate:0 -2%; } to { scale:1.08; translate:0 2%; } }
+@media (prefers-reduced-motion: no-preference) {
+  [data-scroll-entry].scroll-entered { animation:cdcs-scroll-arrival .65s cubic-bezier(.22,.7,.24,1) both; }
+  [data-scroll-entry].scroll-entered [data-scroll-image] img { animation:cdcs-photo-arrival .9s cubic-bezier(.22,.7,.24,1) both; }
+  @supports (animation-timeline: view()) {
+    [data-scroll-image] { overflow:clip; }
+    [data-scroll-image] img { animation:cdcs-photo-drift linear both; animation-timeline:view(block); animation-range:entry 0% exit 100%; }
+    [data-scroll-entry].scroll-entered [data-scroll-image] img { animation:cdcs-photo-drift linear both; animation-timeline:view(block); animation-range:entry 0% exit 100%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress { display:none; }
+}
