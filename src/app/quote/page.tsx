@@ -47,12 +47,10 @@ export default function QuotePage() {
         <div className="lg:col-span-2">
           <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-brand-600">Request a Quote</p>
           <h1 className="text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
-            Tell Us What Needs to Be Cleaned
+            Request a Corporate Proposal or Service Quote
           </h1>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600">
-            Tell us about your property, fleet, or facility in Georgetown or anywhere in Guyana.
-            Complete the form below with as much detail as possible and our team will follow up
-            with a clear service proposal.
+            Tell us about your facility, operating requirements, fleet or project in Guyana. Include the scope, preferred service frequency, site requirements and any proposal deadline in your request. Our team will follow up to clarify the scope and prepare a proposal. Individual service requests are also welcome.
           </p>
 
           <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">

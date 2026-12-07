@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CapabilityDivisions } from "@/components/CapabilityDivisions";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { CTABanner } from "@/components/CTABanner";
@@ -11,14 +12,14 @@ import { siteConfig } from "@/lib/site-config";
 import { pageLd, socialMetadata } from "@/lib/seo";
 
 const SERVICES_DESCRIPTION =
-  "All CDCS Inc. cleaning services in Georgetown and across Guyana — commercial and janitorial cleaning, carpet, pressure washing, fleet washing, and detailing.";
+  "Explore CDCS soft facilities management, industrial cleaning, fleet maintenance cleaning, grounds maintenance and specialized commercial cleaning services across Guyana.";
 
 export const metadata: Metadata = {
-  title: "CDCS Services & Coverage in Guyana",
+  title: "CDCS Facilities & Industrial Cleaning Services in Guyana",
   description: SERVICES_DESCRIPTION,
   alternates: { canonical: "/services/" },
   ...socialMetadata({
-    title: `CDCS Services & Coverage in Guyana | ${siteConfig.brandName}`,
+    title: `CDCS Facilities & Industrial Cleaning Services in Guyana | ${siteConfig.brandName}`,
     description: SERVICES_DESCRIPTION,
     path: "/services/",
   }),
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
 
 const pageJsonLd = pageLd({
   path: "/services/",
-  name: `CDCS Services & Coverage in Guyana | ${siteConfig.brandName}`,
+  name: `CDCS Facilities & Industrial Cleaning Services in Guyana | ${siteConfig.brandName}`,
   description: SERVICES_DESCRIPTION,
   trail: [
     { name: "Home", path: "/" },
@@ -113,7 +114,7 @@ export default function ServicesPage() {
             Our Services
           </p>
           <h1 className="max-w-2xl text-pretty text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl">
-            CDCS Services &amp; Coverage Across Guyana
+            Institutional Facilities &amp; Industrial Cleaning Capabilities
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
             Every service below can be delivered as a one-time project or a recurring contract,
@@ -121,6 +122,8 @@ export default function ServicesPage() {
           </p>
         </div>
       </section>
+
+      <CapabilityDivisions />
 
       {/* ================= FEATURED: COMMERCIAL & JANITORIAL ================= */}
       <section className="bg-white py-20 sm:py-28">
@@ -185,7 +188,7 @@ export default function ServicesPage() {
         <div className="container-page relative">
           <SectionHeading
             eyebrow="What We Offer"
-            title="Every CDCS Service"
+            title="Complete Service Directory"
             description="Commercial cleaning is where most clients start. These are the other programs we run across Guyana — book any of them on its own or alongside a cleaning contract."
             light
           />
@@ -272,7 +275,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <CTABanner />
+      <CTABanner primaryLabel="Request a Corporate Proposal" />
     </>
   );
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { CapabilityDivisions } from "@/components/CapabilityDivisions";
 import { ServiceCard } from "@/components/ServiceCard";
 import { CTABanner } from "@/components/CTABanner";
 import { DeliveryModel } from "@/components/DeliveryModel";
@@ -37,10 +38,10 @@ import { socialMetadata } from "@/lib/seo";
 // beyond the Local Content registration. HSE/quality statements summarise
 // CDCS's own adopted policies; internal document numbers are NOT published.
 
-// Title kept stable (it is the indexed homepage title); description refreshed.
-const HOME_TITLE = "Commercial Cleaning Company in Guyana | CDCS Inc.";
+// Retain the existing commercial-cleaning search intent while adding institutional positioning.
+const HOME_TITLE = "Facilities Management & Industrial Cleaning in Guyana | CDCS Inc.";
 const HOME_DESCRIPTION =
-  "Local Content-registered cleaning company in Georgetown, Guyana — commercial, janitorial and office cleaning, carpet, pressure washing, and fleet washing.";
+  "Local Content-registered Guyanese contractor for soft facilities management, industrial and commercial cleaning, janitorial programmes, fleet washing and grounds maintenance.";
 
 export const metadata: Metadata = {
   title: { absolute: HOME_TITLE },
@@ -214,25 +215,23 @@ export default function HomePage() {
         <div className="container-page relative grid gap-12 py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:py-28">
           <div className="hero-scroll-text">
             <p className="hero-fade-rise mb-5 inline-flex items-center rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent-400">
-              Commercial Cleaning &amp; Facility Services · Georgetown, Guyana
+              Soft Facilities Management · Industrial Cleaning · Guyana
             </p>
             <h1 className="hero-text-rise text-pretty text-[2.15rem] font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.2rem]">
-              Professional Commercial Cleaning Services in Guyana
+              Facilities Management &amp; Industrial Cleaning Solutions
             </h1>
             <p className="hero-fade-rise mt-4 font-heading text-lg font-medium text-accent-400 [--hero-delay:80ms] sm:text-xl">
-              Professional Cleaning. Powerful Results.
+              Operational Excellence. Institutional Standards.
             </p>
             <p className="hero-text-rise mt-5 max-w-xl text-base leading-relaxed text-slate-300 [--hero-delay:120ms] sm:text-lg">
-              Janitorial and facility cleaning, industrial pressure washing, fleet washing, and
-              commercial carpet cleaning for businesses, institutions, and industrial sites across
-              Guyana — delivered by supervised CDCS teams with professional equipment.
+              Supporting corporate, government and industrial operations across Guyana through structured facility services, onshore industrial cleaning and scheduled maintenance programmes — delivered by supervised teams with professional equipment.
             </p>
             <div className="hero-fade-rise mt-9 flex flex-col gap-3 [--hero-delay:180ms] sm:flex-row">
               <Button href="/quote/" variant="accent" size="lg" icon={<IconArrowRight className="h-5 w-5" />}>
-                Request a Quote
+                Request a Corporate Proposal
               </Button>
               <Button href="/services/" variant="outline" size="lg">
-                Explore Our Services
+                Explore Our Capabilities
               </Button>
             </div>
             <div className="hero-fade-rise mt-6 hidden flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-slate-300 [--hero-delay:240ms] lg:flex">
@@ -323,13 +322,15 @@ export default function HomePage() {
         </div>
       </section>
 
+      <CapabilityDivisions />
+
       {/* ================= WHAT WE DO / SERVICES ================= */}
       <section id="what-we-do" className="bg-white py-20 sm:py-28">
         <div className="container-page">
           <div className="grid gap-6 lg:grid-cols-[minmax(0,34rem)_1fr] lg:items-end lg:gap-16">
             <SectionHeading
               eyebrow="What We Do"
-              title="Commercial Cleaning Services in Guyana"
+              title="Commercial & Industrial Cleaning Services"
             />
             <p className="max-w-2xl text-base leading-relaxed text-slate-600 lg:pb-1">
               Core programmes for offices, facilities, fleets, and industrial sites — as one-time
@@ -355,7 +356,7 @@ export default function HomePage() {
           {/* Everything else, as a compact list of links. */}
           <div className="mt-12 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-7">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-              <h3 className="text-lg font-semibold text-navy-900">Also from CDCS</h3>
+              <h3 className="text-lg font-semibold text-navy-900">Specialized and customer services</h3>
               <Link
                 href="/services/"
                 className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-brand-600 hover:text-brand-700"
@@ -403,7 +404,7 @@ export default function HomePage() {
         <div className="container-page">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
             <div>
-              <SectionHeading eyebrow="About CDCS" title="A Registered Guyanese Cleaning Company" />
+              <SectionHeading eyebrow="About CDCS" title="A Guyanese Facilities Services Contractor" />
               <div className="mt-5 max-w-xl space-y-4 text-base leading-relaxed text-slate-600">
                 <p>
                   {siteConfig.companyName}, trading as {siteConfig.brandName}, has provided
@@ -680,7 +681,7 @@ export default function HomePage() {
       {/* Plain-language answers about the company (also FAQPage JSON-LD above). */}
       <Faq items={homeFaqs} title="About CDCS: Common Questions" />
 
-      <CTABanner />
+      <CTABanner title="Discuss Your Facility Requirements" description="Share your scope, site requirements and service schedule so our team can prepare a tailored proposal." primaryLabel="Request a Corporate Proposal" />
     </>
   );
 }

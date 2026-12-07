@@ -12,9 +12,9 @@ import { iconMap } from "@/components/icons";
 import { siteConfig } from "@/lib/site-config";
 import { pageLd, socialMetadata } from "@/lib/seo";
 
-const ABOUT_TITLE = "About CDCS Inc. — Cleaning Company in Guyana";
+const ABOUT_TITLE = "About CDCS Inc. — Facilities & Industrial Cleaning Contractor in Guyana";
 const ABOUT_DESCRIPTION =
-  "Capital Detailing and Cleaning Services Inc. (CDCS Inc.): a Georgetown-based commercial cleaning and facility-support company operating in Guyana since 2022.";
+  "Capital Detailing and Cleaning Services Inc. (CDCS Inc.): a Guyanese soft facilities management and industrial cleaning contractor operating since 2022.";
 
 export const metadata: Metadata = {
   title: { absolute: ABOUT_TITLE },
@@ -55,7 +55,7 @@ export default function AboutPage() {
             About CDCS
           </p>
           <h1 className="max-w-3xl text-pretty text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl">
-            A Commercial Cleaning &amp; Facility-Services Company Built for Guyana&apos;s Businesses
+            A Guyanese Facilities Services Contractor Built for Institutional Operations
           </h1>
         </div>
       </section>
@@ -79,7 +79,7 @@ export default function AboutPage() {
                 <Link href="/services/commercial-janitorial-cleaning/" className="font-semibold text-brand-600 hover:underline">
                   janitorial services
                 </Link>{" "}
-                — as well as individual vehicle owners looking for premium mobile detailing.
+                — supporting defined workplace standards and recurring service requirements. Individual vehicle care remains available through our customer services.
               </p>
               <p>
                 Our approach is built around organized service delivery: defined scopes of work,
@@ -209,7 +209,22 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section className="bg-slate-50 py-16 sm:py-20">
+        <div className="container-page">
+          <SectionHeading eyebrow="Corporate Governance" title="Structured, Accountable Service Delivery" description="We organize service delivery around management oversight, defined responsibilities, site supervision and documented operating procedures." />
+          <div className="mt-8 grid gap-4 sm:grid-cols-3">
+            {[
+              {title:"Management & client coordination",body:"Service requirements, commercial terms and mobilization are agreed before delivery."},
+              {title:"Operational supervision",body:"Teams work to agreed scopes, site requirements and inspection procedures."},
+              {title:"Health, safety & quality",body:"Our documented policies guide hazard identification, PPE, site rules and quality checks."},
+            ].map(item => <article key={item.title} className="rounded-xl border border-slate-200 bg-white p-6"><h3 className="font-heading text-xl font-semibold text-navy-900">{item.title}</h3><p className="mt-3 text-sm leading-relaxed text-slate-600">{item.body}</p></article>)}
+          </div>
+          <Link href="/credentials/" className="mt-6 inline-flex min-h-11 items-center font-semibold text-brand-600 hover:underline">Review our corporate credentials</Link>
+        </div>
+      </section>
+
       <CTABanner
+        primaryLabel="Request a Corporate Proposal"
         title="Ready to Work With CDCS?"
         description="Tell us about your property, fleet, or facility and we'll help you build the right service plan."
       />
