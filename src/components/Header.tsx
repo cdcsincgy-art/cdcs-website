@@ -53,11 +53,19 @@ export function Header({ services, industries }: { services: NavLink[]; industri
   const menus: Record<Menu["id"], Menu> = {
     services: {
       id: "services",
-      label: "Services",
-      links: services,
+      label: "Capabilities",
+      links: [
+        { href: "/services/#facilities-management", label: "Facilities Management" },
+        { href: "/services/#industrial-cleaning", label: "Industrial Cleaning" },
+        { href: "/services/#fleet-cleaning", label: "Fleet Maintenance Cleaning" },
+        { href: "/services/#grounds-maintenance", label: "Grounds & Exterior Maintenance" },
+        { href: "/services/#specialized-cleaning", label: "Specialized Cleaning" },
+        ...services.filter(s => !["/services/mobile-detailing/", "/services/car-wash-mobile-vehicle-washing/"].includes(s.href)),
+      ],
       footer: [
         { href: "/services/", label: "All services" },
-        { href: "/estimate/", label: "Get an instant estimate" },
+        { href: "/washcare/", label: "Vehicle care & WashCare" },
+        { href: "/estimate/", label: "Customer estimates" },
       ],
       columns: 2,
     },
@@ -74,7 +82,7 @@ export function Header({ services, industries }: { services: NavLink[]; industri
     },
     work: {
       id: "work",
-      label: "Our Work",
+      label: "Projects",
       links: [
         { href: "/our-work/", label: "Photo gallery", note: "Photos from CDCS jobs, by service" },
         { href: "/projects/", label: "Project case studies", note: "Scope, method, and photos from site" },
@@ -337,7 +345,7 @@ export function Header({ services, industries }: { services: NavLink[]; industri
               {siteConfig.contact.phoneDisplay}
             </a>
             <Button href="/quote/" size="md" className="whitespace-nowrap" icon={<IconArrowRight className="h-4 w-4" />}>
-              Request a Quote
+              Request a Proposal
             </Button>
           </div>
 
@@ -429,7 +437,7 @@ export function Header({ services, industries }: { services: NavLink[]; industri
           </nav>
           <div className="grid grid-cols-2 gap-3 border-t border-slate-200 px-4 py-4">
             <Button href="/quote/" variant="accent" size="md" className="col-span-2 min-h-12">
-              Request a Quote
+              Request a Proposal
             </Button>
             <a
               href={siteConfig.contact.phoneHref}
