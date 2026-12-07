@@ -16,7 +16,7 @@ export interface NavLink {
 }
 
 interface Menu {
-  id: "services" | "industries" | "work";
+  id: "services" | "industries" | "work" | "procurement";
   label: string;
   /** Section landing page, shown as the first mobile item and panel footer. */
   featured?: NavLink;
@@ -80,6 +80,18 @@ export function Header({ services, industries }: { services: NavLink[]; industri
       footer: [{ href: "/industries/", label: "All industries" }],
       columns: 2,
     },
+    procurement: {
+      id: "procurement",
+      label: "Procurement",
+      featured: { href: "/procurement/", label: "Procurement Resource Centre", note: "Supplier evaluation, credentials and tender invitations" },
+      links: [
+        { href: "/procurement/capability-profile/", label: "Corporate capability profile" },
+        { href: "/credentials/", label: "Company credentials" },
+        { href: "/hse-quality/", label: "HSE & Quality" },
+      ],
+      footer: [{ href: "/procurement/#procurement-enquiry", label: "Invite CDCS or request documents" }],
+      columns: 1,
+    },
     work: {
       id: "work",
       label: "Projects",
@@ -98,7 +110,7 @@ export function Header({ services, industries }: { services: NavLink[]; industri
     { type: "menu", menu: menus.services },
     { type: "menu", menu: menus.industries },
     { type: "menu", menu: menus.work },
-    { type: "link", link: { href: "/credentials/", label: "Credentials" } },
+    { type: "menu", menu: menus.procurement },
     { type: "link", link: { href: "/contact/", label: "Contact" } },
   ];
 

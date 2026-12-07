@@ -322,6 +322,8 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="border-b border-slate-200 bg-white py-12 sm:py-16"><div className="container-page flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between"><div><p className="mb-2 text-xs font-bold uppercase tracking-widest text-brand-600">Corporate procurement</p><h2 className="font-heading text-3xl font-semibold text-navy-900">Evaluate CDCS as a Supplier</h2><p className="mt-3 max-w-2xl text-slate-600">Review credentials, capabilities, HSE and quality information, or invite CDCS to your next procurement exercise.</p></div><Button href="/procurement/" variant="primary" size="lg">Procurement Resource Centre</Button></div></section>
+
       <CapabilityDivisions />
 
       {/* ================= WHAT WE DO / SERVICES ================= */}

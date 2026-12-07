@@ -94,6 +94,8 @@ export default function ProjectsPage() {
         </div>
       </section>
 
+      <section className="border-b border-slate-200 bg-slate-50 py-12"><div className="container-page"><SectionHeading eyebrow="Procurement evidence" title="Evaluate Relevant Delivery Experience" description="Review published project scopes and methods. For contract-specific references, capacity evidence or additional records, submit a supplier information request."/><div className="mt-5 flex flex-wrap gap-3"><Button href="/procurement/" variant="primary">Procurement Resource Centre</Button><Button href="/procurement/#procurement-enquiry" variant="ghost">Request Relevant References</Button></div></div></section>
+
       <section className="bg-white py-16 sm:py-24">
         <div className="container-page">
           <div data-reveal="stagger" className="grid gap-6 sm:grid-cols-2">

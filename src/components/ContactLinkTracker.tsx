@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { trackContactClick, type ContactMethod } from "@/lib/analytics";
+import { trackEvent, trackContactClick, type ContactMethod } from "@/lib/analytics";
 
 /**
  * One delegated click listener that records GA4 conversion events when a
@@ -48,6 +48,7 @@ function linkLocation(anchor: Element): string {
   const path = window.location.pathname;
   if (path.startsWith("/contact")) return "contact_page";
   if (path.startsWith("/quote")) return "quote_page";
+  if (path.startsWith("/procurement")) return "procurement_page";
   if (path.startsWith("/services")) return "service_page";
   if (path === "/" || path === "") return "homepage";
   return "page_body";
@@ -64,6 +65,9 @@ export function ContactLinkTracker() {
       const href = anchor.getAttribute("href");
       if (!href) return;
 
+      if (href === "/procurement/" || href.startsWith("/procurement/#")) {
+        trackEvent("procurement_cta_click", { link_location: linkLocation(anchor), page_path: window.location.pathname, transport_type: "beacon" });
+      }
       const method = classify(href);
       if (!method) return;
 

@@ -57,6 +57,9 @@ export function Footer() {
           <h3 className="text-sm font-bold uppercase tracking-wider text-white">Company</h3>
           <ul className="mt-4 space-y-2.5 text-sm">
             <li><Link href="/about/" className="text-slate-400 hover:text-accent-400">About CDCS</Link></li>
+            <li><Link href="/procurement/" className="text-slate-400 hover:text-accent-400">Procurement Resource Centre</Link></li>
+            <li><Link href="/procurement/capability-profile/" className="text-slate-400 hover:text-accent-400">Capability Profile</Link></li>
+            <li><Link href="/hse-quality/" className="text-slate-400 hover:text-accent-400">HSE &amp; Quality</Link></li>
             <li><Link href="/credentials/" className="text-slate-400 hover:text-accent-400">Credentials</Link></li>
             <li><Link href="/industries/" className="text-slate-400 hover:text-accent-400">Industries We Serve</Link></li>
             <li><Link href="/industries/oil-and-gas/" className="text-slate-400 hover:text-accent-400">Oil &amp; Gas Support</Link></li>

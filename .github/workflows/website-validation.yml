@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [institutional-v2-phase-1]
+    branches: ["institutional-v2-*"]
 permissions:
   contents: read
 concurrency:
@@ -29,6 +29,16 @@ jobs:
           test -f out/services/index.html
           test -f out/about/index.html
           test -f out/quote/index.html
+          test -f out/procurement/index.html
+          test -f out/procurement/capability-profile/index.html
+          test -f out/hse-quality/index.html
+          test -f out/procurement/buyers-guide/index.html
+          for sector in corporate-offices government-public-sector hospitality logistics-transport construction industrial-facilities; do
+            test -f "out/industries/$sector/index.html" || exit 1
+            grep -q "/industries/$sector/" out/sitemap.xml || exit 1
+          done
+          grep -q 'id="procurement-enquiry"' out/procurement/index.html
+          grep -q '/procurement/' out/sitemap.xml
           grep -q 'Facilities Management' out/index.html
           for id in facilities-management industrial-cleaning fleet-cleaning grounds-maintenance specialized-cleaning; do
             grep -q "id=\"$id\"" out/services/index.html || exit 1
