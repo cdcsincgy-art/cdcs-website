@@ -50,6 +50,7 @@ export interface ProjectCategory {
 const P = "/images/projects";
 
 const committedCategories: ProjectCategory[] = [
+  {"slug":"carpet-cleaning","title":"Commercial Carpet Cleaning","service":"carpet-cleaning","blurb":"Carpet cleaning and maintenance in commercial spaces and corridors, with professional rotary cleaning equipment.","images":[{"file":"/images/projects/carpet-cleaning/commercial-carpet-rotary-machine","width":900,"height":1200,"fallback":false,"widths":[480],"alt":"A CDCS team member operating a rotary cleaning machine on dark commercial carpet.","caption":"Rotary machine cleaning on commercial carpet.","service":"carpet-cleaning"},{"file":"/images/projects/carpet-cleaning/hospitality-corridor-patterned-carpet","width":900,"height":1200,"fallback":false,"widths":[480],"alt":"Patterned carpet in a modern corridor.","caption":"Patterned corridor carpet at a commercial site.","service":"carpet-cleaning"},{"file":"/images/projects/carpet-cleaning/hospitality-corridor-carpet-team","width":900,"height":1200,"fallback":false,"widths":[480],"alt":"CDCS workers using cleaning equipment in a carpeted corridor.","caption":"Carpet cleaning work in a commercial corridor.","service":"carpet-cleaning"},{"file":"/images/projects/carpet-cleaning/commercial-carpet-large-area-machine","width":900,"height":1200,"fallback":false,"widths":[480],"alt":"A CDCS worker operating a rotary machine on carpet in a large commercial space.","caption":"Machine carpet cleaning in a large commercial area.","service":"carpet-cleaning","heroForService":"carpet-cleaning","focus":"center 62%"},{"file":"/images/projects/carpet-cleaning/hospitality-carpet-corridor-equipment","width":900,"height":1200,"fallback":false,"widths":[480],"alt":"Carpeted corridor with cleaning equipment and a cleaning-in-progress sign.","caption":"Carpet maintenance equipment at a commercial site.","service":"carpet-cleaning"}]},
   {
     slug: "commercial-janitorial-cleaning",
     title: "Commercial & Janitorial Cleaning",
@@ -57,6 +58,7 @@ const committedCategories: ProjectCategory[] = [
     blurb:
       "Office, facility, and janitorial cleaning for businesses and institutions in Georgetown and across Guyana — floors, restrooms, glass, and common areas.",
     images: [
+      {"file":"/images/projects/commercial-cleaning/cdcs-team-commercial-cleaning-equipment","width":1000,"height":750,"fallback":false,"widths":[480],"alt":"Three uniformed CDCS team members with commercial cleaning equipment.","caption":"CDCS personnel and equipment at a commercial site.","service":"commercial-janitorial-cleaning"},
       {
         file: `${P}/commercial-cleaning/commercial-cleaning-facility-interior`,
         widths: [480, 960],
@@ -166,6 +168,8 @@ const committedCategories: ProjectCategory[] = [
     blurb:
       "On-site washing for trucks, prime movers, trailers, and heavy equipment at depots, yards, and work sites in Guyana.",
     images: [
+      {"file":"/images/projects/fleet-washing/commercial-truck-yard-cleaning","width":900,"height":1200,"fallback":false,"widths":[480],"alt":"Workers attending to commercial trucks parked at a gravel yard.","caption":"On-site fleet cleaning at a commercial truck yard.","service":"fleet-washing"},
+      {"file":"/images/projects/fleet-washing/commercial-truck-flatbed-cleaning","width":900,"height":1200,"fallback":false,"widths":[480],"alt":"Workers cleaning a white flatbed truck at a gravel fleet yard.","caption":"Flatbed truck cleaning at an operating yard.","service":"fleet-washing"},
       {
         file: `${P}/fleet-washing/fleet-washing-truck-covered-in-foam`,
         widths: [480, 800],
@@ -231,6 +235,7 @@ const committedCategories: ProjectCategory[] = [
     blurb:
       "Interior and exterior vehicle detailing — carpets, seats, engine bays, headlights, and paintwork.",
     images: [
+      {"file":"/images/projects/mobile-detailing/vehicle-rear-seat-fabric-cleaning","width":900,"height":1200,"fallback":false,"widths":[480],"alt":"Gloved worker brushing a removed vehicle rear seat and headrest.","caption":"Fabric seat cleaning during vehicle detailing.","service":"mobile-detailing"},
       {
         file: `${P}/mobile-detailing/mobile-detailing-vehicle-interior-seats-out`,
         widths: [480, 800],
@@ -292,6 +297,7 @@ const committedCategories: ProjectCategory[] = [
     blurb:
       "Hot-water extraction, often called steam cleaning, for office chairs, car seats, and other fabric surfaces.",
     images: [
+      {"file":"/images/projects/upholstery-extraction/sofa-upholstery-cleaning-on-site","width":900,"height":1200,"fallback":false,"widths":[480],"alt":"A CDCS worker cleaning a light-colored upholstered sofa on a protective sheet.","caption":"On-site sofa upholstery cleaning.","service":"upholstery-fabric-extraction"},
       {
         file: `${P}/upholstery-extraction/upholstery-extraction-car-seat-before-after`,
         fallback: true,
@@ -412,5 +418,5 @@ export const homepageProjectImages: ProjectImage[] = [
   pick("fleet-washing-truck-covered-in-foam"),
   pick("mobile-detailing-vehicle-interior-seats-out"),
   pick("upholstery-extraction-cleaning-wand"),
-  pick("janitorial-restroom-cleaning"),
+  pick("commercial-carpet-large-area-machine"),
 ];
