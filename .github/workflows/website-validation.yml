@@ -29,6 +29,8 @@ jobs:
           grep -q '/images/credentials/gcci-member-shield.webp' out/index.html
           grep -q '/images/credentials/gcci-member-shield.webp' out/credentials/index.html
           test -f out/index.html
+          find out/_next/static -name '*.css' -exec grep -il 'Manrope' {} + | grep -q .
+          find out/_next/static -name '*.css' -exec grep -il 'Inter' {} + | grep -q .
           grep -q 'data-visual-project-strip' out/index.html
           grep -q 'section-navigator' out/index.html
           grep -q 'id="home-projects"' out/index.html

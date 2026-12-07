@@ -1,5 +1,12 @@
 import type { Metadata } from "next";
-import { Barlow, Source_Sans_3 } from "next/font/google";
+import "@fontsource/inter/latin-400.css";
+import "@fontsource/inter/latin-500.css";
+import "@fontsource/inter/latin-600.css";
+import "@fontsource/inter/latin-700.css";
+import "@fontsource/manrope/latin-500.css";
+import "@fontsource/manrope/latin-600.css";
+import "@fontsource/manrope/latin-700.css";
+import "@fontsource/manrope/latin-800.css";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -14,25 +21,8 @@ import { siteConfig, ogImage } from "@/lib/site-config";
 import { services } from "@/lib/services-data";
 import { localContentCredentialLd, gcciMembership } from "@/lib/credentials";
 
-// Fonts via next/font: self-hosted from this site at build time (no browser
-// requests to Google, so the CSP font-src 'self' still holds), preloaded, and
-// with metric-matched fallbacks so text doesn't shift when the font arrives.
-//
-// Barlow — corporate/industrial typeface for headings, the brand wordmark,
-// and the estimator's/WashCare's headline figures. Loaded in medium
-// and semibold only, for a measured hierarchy: globals.css turns off faux
-// bold, so a heading marked bold renders in true semibold.
-// Source Sans 3 — body copy, navigation, buttons (semibold), descriptions,
-// forms, and all small/legal text; one variable file covers every weight.
-// (See --font-sans / --font-heading in globals.css.)
-const barlow = Barlow({
-  subsets: ["latin"],
-  weight: ["500", "600"],
-  variable: "--font-barlow",
-  display: "swap",
-});
-const sourceSans = Source_Sans_3({ subsets: ["latin"], variable: "--font-source-sans", display: "swap" });
-
+// Inter and Manrope are bundled from the existing locked Fontsource packages.
+ // Latin-only fonts, loaded locally; no browser request to a third-party font CDN.
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
@@ -172,7 +162,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${barlow.variable} ${sourceSans.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth">
       <head>
         <link rel="preconnect" href="https://www.googletagmanager.com" />
       </head>
