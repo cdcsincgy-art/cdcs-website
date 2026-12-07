@@ -2,6 +2,7 @@
 Public repository: do not put client records, commercial figures, unpublished evidence, credentials, or secrets here.
 
 ## Release checklist
+- Review the two public PDF summaries after certificate renewal or changes to operating standards; regenerate and replace the reviewed assets in scripts/publish-public-resources.mjs. They are public summaries, never signed policies.
 - Run npm ci, npm run lint, npm run build, and npx tsc --noEmit.
 - Review the Vercel preview on desktop and mobile; test navigation, anchors, forms, privacy text, and keyboard accessibility.
 - Confirm a real authorized test enquiry reaches the company inbox; a successful HTTP response is not proof of inbox delivery.
