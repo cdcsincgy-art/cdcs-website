@@ -37,11 +37,11 @@ export function ServiceCard({
   const image = cardImage(service);
   return (
     <Link
-      href={`/services/${service.slug}/`}
+      data-scroll-entry href={`/services/${service.slug}/`}
       className="group relative flex h-full flex-col items-stretch gap-0 overflow-hidden rounded-xl border border-slate-200 bg-white p-0 shadow-sm transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-navy-900/20 hover:shadow-xl hover:shadow-navy-900/10 focus-visible:-translate-y-1 focus-visible:shadow-xl focus-visible:shadow-navy-900/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 active:translate-y-0 sm:flex-col sm:items-stretch sm:gap-0 sm:p-0"
     >
       {/* Photo: a square thumbnail on phones, a full-width banner from sm. */}
-      <div
+      <div data-scroll-image
         className={`relative shrink-0 overflow-hidden bg-navy-950 ${
           feature
             ? `aspect-[16/10] w-full ${wide ? "lg:aspect-[21/9]" : ""}` : "aspect-[16/9] w-full"

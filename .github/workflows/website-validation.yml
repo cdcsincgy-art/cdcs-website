@@ -30,6 +30,9 @@ jobs:
           grep -q '/images/credentials/gcci-member-shield.webp' out/credentials/index.html
           test -f out/index.html
           grep -q 'data-visual-project-strip' out/index.html
+          grep -q 'section-navigator' out/index.html
+          grep -q 'id="home-projects"' out/index.html
+          grep -q 'data-scroll-entry' out/index.html
           grep -q 'data-visual-project-strip' out/services/carpet-cleaning/index.html
           grep -q 'data-visual-project-strip' out/industries/hospitality/index.html
           test -f out/services/index.html
