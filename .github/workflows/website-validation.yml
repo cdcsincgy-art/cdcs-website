@@ -25,6 +25,9 @@ jobs:
       - run: npx tsc --noEmit
       - name: Verify generated institutional pages
         run: |
+          test -s out/images/credentials/gcci-member-shield.webp
+          grep -q '/images/credentials/gcci-member-shield.webp' out/index.html
+          grep -q '/images/credentials/gcci-member-shield.webp' out/credentials/index.html
           test -f out/index.html
           test -f out/services/index.html
           test -f out/about/index.html

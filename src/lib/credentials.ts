@@ -91,14 +91,9 @@ export const localContentCertificate = {
  * the membership is active with dues up to date. Re-confirm it is current
  * before future publications.
  *
- * Logo: NOT published until GCCI's permission for member use is confirmed
- * (no member logo policy found on gcci.gy as of 2026-10-30). The prepared
- * files — the Chamber's own high-resolution logo
- * (https://gcci.gy/wp-content/uploads/2019/07/GCCIs-logo-High-Resolution.png),
- * trimmed of transparent margin and resized, never redrawn or recoloured —
- * wait in git-ignored staging/gcci-logo/. To publish once permission is
- * confirmed: copy them to public/images/credentials/ and set `logoApproved`
- * to true. Until then the membership card shows a neutral emblem.
+ * Logo: CDCS management supplied the shield and explicitly directed its display.
+ * Third-party logo-use permission has not been independently verified.
+ * Keep membership wording and the non-endorsement disclaimer intact.
  */
 export const gcciMembership = {
   label: "Georgetown Chamber of Commerce & Industry (GCCI) Member",
@@ -107,10 +102,10 @@ export const gcciMembership = {
   organizationUrl: "https://gcci.gy/",
   memberSince: "March 2025",
   listingUrl: "https://gcci.gy/capital-detailing-cleaning-services-inc/",
-  /** Set true only once GCCI's permission to display its logo is confirmed. */
-  logoApproved: false,
-  /** Files: `${base}-160.webp`, `${base}-320.webp`, `${base}-320.png` (intrinsic 311×320). */
-  logo: { base: "/images/credentials/gcci-logo", width: 311, height: 320 },
+  /** Management-authorized display of the supplied artwork; not a claim of Chamber endorsement. */
+  logoApproved: true,
+  /** Locally hosted, optimized copy of the management-supplied shield. */
+  logo: { src: "/images/credentials/gcci-member-shield.webp", width: 140, height: 144 },
 };
 
 export const gcciDisclaimer =

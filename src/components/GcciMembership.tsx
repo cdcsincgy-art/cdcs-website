@@ -2,12 +2,8 @@ import { IconExternal, IconUsers } from "@/components/icons";
 import { gcciMembership as gcci, gcciDisclaimer } from "@/lib/credentials";
 import { siteConfig } from "@/lib/site-config";
 
-/**
- * The membership card's visual. Until GCCI's permission is confirmed
- * (`gcciMembership.logoApproved`), a neutral emblem — never an imitation of
- * the Chamber's logo. Once approved, the official GCCI logo as published at
- * gcci.gy (trimmed of transparent margin only; colours and proportions
- * unchanged). Height is set by the caller; width follows the logo's aspect.
+/** Render the management-supplied GCCI shield at its natural aspect ratio.
+ * Membership wording and the official directory link are unchanged.
  */
 export function GcciLogo({ className = "" }: { className?: string }) {
   const logo = gcci.logo;
@@ -23,18 +19,15 @@ export function GcciLogo({ className = "" }: { className?: string }) {
   }
   return (
     <picture className="shrink-0">
-      <source
-        type="image/webp"
-        srcSet={`${logo.base}-160.webp 1x, ${logo.base}-320.webp 2x`}
-      />
+      <source type="image/webp" srcSet={logo.src} />
       <img
-        src={`${logo.base}-320.png`}
+        src={logo.src}
         alt={`${gcci.organization} (${gcci.shortName}) logo`}
         width={logo.width}
         height={logo.height}
         loading="lazy"
         decoding="async"
-        className={className}
+        className={`object-contain ${className}`}
       />
     </picture>
   );
