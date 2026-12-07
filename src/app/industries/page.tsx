@@ -74,13 +74,15 @@ function IndustryPanel({ industry }: { industry: Industry }) {
   const services = industry.services
     .map((slug) => getServiceBySlug(slug))
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
+  const image = industry.services.map(serviceHeroImage).find(Boolean);
   const caseStudy = publishedProjects.find((p) => p.industryIds.includes(industry.id));
   return (
     <div
       id={industry.id}
-      className="flex scroll-mt-28 gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
+      className="group scroll-mt-28 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
     >
-      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg text-navy-800 ring-1 ring-inset ring-navy-900/12">
+      {image&&<Link href={industry.page??"/services/"+industry.services[0]+"/"} aria-label={"Explore "+industry.name} className="block aspect-[16/10] overflow-hidden"><ProjectImage image={image} className="h-full w-full object-cover motion-safe:transition-transform motion-safe:group-hover:scale-105" sizes="(min-width:1024px) 33vw, 100vw"/></Link>}
+      <div className="flex gap-3 p-5 sm:p-6"><span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg text-navy-800 ring-1 ring-inset ring-navy-900/12">
         {Icon && <Icon className="h-6 w-6" />}
       </span>
       <div>
@@ -119,6 +121,7 @@ function IndustryPanel({ industry }: { industry: Industry }) {
             </Link>
           </p>
         )}
+      </div>
       </div>
     </div>
   );

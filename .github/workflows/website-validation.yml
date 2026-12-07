@@ -29,6 +29,9 @@ jobs:
           grep -q '/images/credentials/gcci-member-shield.webp' out/index.html
           grep -q '/images/credentials/gcci-member-shield.webp' out/credentials/index.html
           test -f out/index.html
+          grep -q 'data-visual-project-strip' out/index.html
+          grep -q 'data-visual-project-strip' out/services/carpet-cleaning/index.html
+          grep -q 'data-visual-project-strip' out/industries/hospitality/index.html
           test -f out/services/index.html
           test -f out/about/index.html
           test -f out/quote/index.html

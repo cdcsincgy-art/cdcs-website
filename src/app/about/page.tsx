@@ -1,3 +1,4 @@
+import { VisualProjectStrip } from "@/components/gallery/VisualProjectStrip";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -7,7 +8,7 @@ import { ProjectImage } from "@/components/ProjectImage";
 import { LocalContentCredential } from "@/components/LocalContentCredential";
 import { GcciMembership } from "@/components/GcciMembership";
 import { whyChooseUs } from "@/lib/content-data";
-import { aboutImage } from "@/lib/project-images";
+import { aboutImage, projectImageByFile } from "@/lib/project-images";
 import { iconMap } from "@/components/icons";
 import { siteConfig } from "@/lib/site-config";
 import { pageLd, socialMetadata } from "@/lib/seo";
@@ -127,12 +128,13 @@ export default function AboutPage() {
               className="absolute -right-3 -top-3 hidden h-16 w-16 rounded-tr-2xl border-r-2 border-t-2 border-accent-500/70 sm:block"
             />
             <div className="overflow-hidden rounded-xl">
-              <ProjectImage image={aboutImage} className="w-full object-cover" />
+              <ProjectImage image={projectImageByFile("cdcs-team-commercial-cleaning-equipment")} className="w-full object-cover" />
             </div>
           </div>
         </div>
       </section>
 
+      <section className="bg-slate-50 py-10 sm:py-14"><div className="container-page"><VisualProjectStrip title="Our people, equipment and work" images={[aboutImage,projectImageByFile("commercial-carpet-large-area-machine"),projectImageByFile("commercial-truck-yard-cleaning")]}/></div></section>
       <section className="border-t border-slate-200 bg-white py-16 sm:py-24">
         <div className="container-page grid gap-10 lg:grid-cols-[minmax(0,26rem)_1fr] lg:gap-16">
           <div>

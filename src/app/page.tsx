@@ -1,3 +1,4 @@
+import { VisualProjectStrip } from "@/components/gallery/VisualProjectStrip";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
@@ -17,7 +18,6 @@ import {
   homepageHeroImage,
   homepageProjectImages,
   operatingStandardsImage,
-  categoryLabel,
 } from "@/lib/project-images";
 import { localContentCertificate as cert, formatCredentialDate, gcciMembership } from "@/lib/credentials";
 import {
@@ -584,30 +584,7 @@ export default function HomePage() {
             </Button>
           </div>
 
-          <div data-reveal="stagger" className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {homepageProjectImages.map((image) => (
-              <figure
-                key={image.file}
-                className="group relative overflow-hidden rounded-xl border border-slate-200 bg-navy-950"
-              >
-                <div className="relative aspect-[4/5] overflow-hidden">
-                  <div className="parallax-media">
-                    <ProjectImage
-                      image={image}
-                      sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, calc(100vw - 32px)"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                </div>
-                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950 via-navy-950/70 to-transparent p-4 pt-12">
-                  <span className="inline-block rounded bg-accent-500 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-navy-950">
-                    {categoryLabel(image)}
-                  </span>
-                  <p className="mt-2 text-sm font-medium leading-snug text-white">{image.caption}</p>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+          <div className="mt-8"><VisualProjectStrip images={homepageProjectImages} title="Explore our work"/></div>
 
           <div className="mt-16 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl">

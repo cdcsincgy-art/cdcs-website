@@ -1,3 +1,5 @@
+import { ProjectImage } from "@/components/ProjectImage";
+import { projectImageByFile } from "@/lib/project-images";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
@@ -31,7 +33,7 @@ export default function ProcurementPage(){
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd)}} />
     <section className="relative overflow-hidden bg-navy-950 py-16 sm:py-24">
       <div className="pointer-events-none absolute inset-0 bg-grid-dark opacity-50" aria-hidden />
-      <div className="container-page relative">
+      <div className="container-page relative"><div className="grid gap-8 lg:grid-cols-2 lg:items-center"><div>
         <Breadcrumbs trail={trail}/>
         <p className="mb-4 text-xs font-bold uppercase tracking-[0.22em] text-accent-400">Corporate supplier resources · Guyana</p>
         <h1 className="max-w-3xl text-pretty text-4xl font-semibold leading-tight text-white sm:text-5xl">Procurement Resource Centre</h1>
@@ -39,7 +41,7 @@ export default function ProcurementPage(){
         <div className="mt-8 flex flex-col gap-3 sm:flex-row"><Button href="#procurement-enquiry" variant="accent" size="lg">Invite CDCS to an RFQ</Button><Button href="/procurement/capability-profile/" variant="outline" size="lg">View Capability Profile</Button></div>
       </div>
     </section>
-    <section className="border-b border-slate-200 bg-slate-50 py-12"><div className="container-page"><CredentialsShowcase/></div></section>
+    <section className="border-b border-slate-200 bg-slate-50 py-12"><div className="container-page"><CredentialsShowcase/></div><figure><div className="aspect-[4/3] overflow-hidden rounded-xl border border-white/10"><ProjectImage image={projectImageByFile("cdcs-team-commercial-cleaning-equipment")} priority sizes="(min-width:1024px) 50vw, 100vw" className="h-full w-full object-cover"/></div><figcaption className="mt-2 text-xs text-slate-300">{projectImageByFile("cdcs-team-commercial-cleaning-equipment").caption}</figcaption></figure></div></div></section>
     <section className="bg-white py-16 sm:py-24"><div className="container-page">
       <SectionHeading eyebrow="Public resources" title="Supplier Evaluation & Verification" description="Use the public resources below to review our company, experience and registered capabilities."/>
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{documents.map(d=><article key={d.title} className="flex flex-col rounded-xl border border-slate-200 p-6"><h3 className="font-heading text-xl font-semibold text-navy-900">{d.title}</h3><p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">{d.detail}</p><Link href={d.href} className="mt-4 inline-flex min-h-11 items-center font-semibold text-brand-600 hover:underline">{d.label} →</Link></article>)}</div>
