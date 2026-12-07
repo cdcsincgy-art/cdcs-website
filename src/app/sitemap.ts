@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { sectorCapabilities } from "@/lib/sector-capabilities";
 import { services } from "@/lib/services-data";
 import { insightArticles } from "@/lib/insights-data";
 import { publishedProjects } from "@/lib/projects-data";
@@ -23,6 +24,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/credentials/",
     "/procurement/",
     "/procurement/capability-profile/",
+    "/procurement/buyers-guide/",
+    ...sectorCapabilities.map(s => `/industries/${s.slug}/`),
     "/hse-quality/",
     "/insights/",
     "/estimate/",
