@@ -68,6 +68,9 @@ export function ContactLinkTracker() {
       if (href === "/procurement/" || href.startsWith("/procurement/#")) {
         trackEvent("procurement_cta_click", { link_location: linkLocation(anchor), page_path: window.location.pathname, transport_type: "beacon" });
       }
+      if (href === "/documents/cdcs-public-capability-profile.pdf" || href === "/documents/cdcs-public-hse-quality-overview.pdf") {
+        trackEvent("supplier_resource_download", { resource: href.endsWith("profile.pdf") ? "capability_profile" : "hse_quality_overview", page_path: window.location.pathname, transport_type: "beacon" });
+      }
       const method = classify(href);
       if (!method) return;
 
