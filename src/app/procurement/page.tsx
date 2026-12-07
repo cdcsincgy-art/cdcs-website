@@ -18,6 +18,7 @@ export const metadata: Metadata = {
 };
 const jsonLd = pageLd({path:"/procurement/",name:title,description,trail});
 const documents = [
+  {title:"Facilities cleaning procurement checklist",detail:"Practical scope, scheduling, HSE and quality considerations when preparing a cleaning RFQ.",href:"/procurement/buyers-guide/",label:"Read buyer’s guide"},
   {title:"Local Content Certificate of Registration",detail:"Official certificate and verification details, including approved sectors and validity dates.",href:"/credentials/#official-certificate",label:"View certificate"},
   {title:"GCCI membership",detail:"Company membership details and official member-directory verification.",href:"/credentials/#gcci-membership",label:"View membership"},
   {title:"Corporate capability profile",detail:"A public, printable overview of our service divisions and supplier information.",href:"/procurement/capability-profile/",label:"View capability profile"},
