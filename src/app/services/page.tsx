@@ -200,7 +200,7 @@ export default function ServicesPage() {
               return (
                 <Link
                   key={service.slug}
-                  href={`/services/${service.slug}/`}
+                  data-pop-scroll data-depth-tilt href={`/services/${service.slug}/`}
                   className="group flex flex-col overflow-hidden rounded-xl border border-white/10 bg-navy-900 transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-white/25 hover:shadow-xl hover:shadow-black/40 focus-visible:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500 active:translate-y-0"
                 >
                   {img && (

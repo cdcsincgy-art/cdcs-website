@@ -18,10 +18,10 @@ export function DimensionalCarousel({slides}:{slides:{image:Photo;label:string;h
   };
   return <div data-dimensional-hero data-touch-3d className="depth-hero-scene orbit-showcase" aria-label="Interactive CDCS project showcase">
     <div className="depth-hero-orbit" aria-hidden/>
-    <div className="orbit-eyebrow"><span className="depth-status-dot" aria-hidden/> INTERACTIVE PROJECT SHOWCASE <span>01—03</span></div>
-    <div data-depth-scene className="orbit-stage" aria-label="Swipe or use the arrow buttons to rotate project photos"
+    <div className="orbit-eyebrow"><span className="depth-status-dot" aria-hidden/> 3D PROJECT EXPERIENCE <span>SWIPE TO ROTATE</span></div>
+    <div data-depth-scene data-immersive-scroll className="orbit-stage" aria-label="Swipe or use the arrow buttons to rotate project photos"
       onPointerDown={e=>{if(!e.isPrimary||e.button!==0)return;suppressClick.current=false;start.current={x:e.clientX,y:e.clientY,id:e.pointerId};}}
-      onPointerMove={e=>{const p=start.current;if(!p||p.id!==e.pointerId)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.2){setDrag(Math.max(-26,Math.min(26,dx/4)));}}}
+      onPointerMove={e=>{const p=start.current;if(!p||p.id!==e.pointerId)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.2){if(!e.currentTarget.hasPointerCapture(e.pointerId))e.currentTarget.setPointerCapture(e.pointerId);setDrag(Math.max(-42,Math.min(42,dx/3)));}}}
       onPointerUp={e=>{if(start.current?.id===e.pointerId)finish(e.clientX,e.clientY);}}
       onPointerCancel={()=>{start.current=null;setDrag(0);}}
       onPointerLeave={e=>{if(e.pointerType==="mouse"&&start.current){start.current=null;setDrag(0);}}}
@@ -44,7 +44,7 @@ export function DimensionalCarousel({slides}:{slides:{image:Photo;label:string;h
       <div className="min-w-0 flex-1 text-center"><p className="text-xs font-semibold text-slate-300" aria-live="polite">{active+1} / {slides.length} · {slides[active].label}</p><div className="mt-2 flex justify-center gap-2">{slides.map((slide,i)=><button type="button" key={slide.href} aria-label={"Show "+slide.label} aria-pressed={i===active} className="orbit-dot" onClick={()=>setActive(i)}/>)}</div></div>
       <button type="button" aria-label="Next project" onClick={()=>step(1)}>→</button>
     </div>
-    <p className="mt-2 text-center text-xs text-slate-300">Swipe left or right to rotate the 3D gallery</p>
+    <p className="mt-2 text-center text-xs text-slate-300">Swipe or tap the side photos to rotate. Scroll to see the depth effect.</p>
     <Link href={slides[active].href} className="mt-3 flex min-h-11 items-center justify-center gap-2 text-sm font-bold text-accent-400 hover:underline">Explore this service <span aria-hidden>↗</span></Link>
   </div>;
 }

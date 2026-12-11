@@ -8,11 +8,11 @@ export function DepthScroll(){
   const pathname=usePathname();
   useEffect(()=>{
     const media=window.matchMedia("(prefers-reduced-motion: no-preference)");
-    const selector="[data-depth-scene], [data-depth-scroll]";
+    const selector="[data-depth-scene], [data-depth-scroll], [data-pop-scroll]";
     const visible=new Set<HTMLElement>();
     const all=new Set<HTMLElement>();
     let frame=0;
-    const clear=(el:HTMLElement)=>{el.style.removeProperty("--depth-scroll-y");el.style.removeProperty("--depth-scroll-angle");};
+    const clear=(el:HTMLElement)=>{for(const name of ["--depth-scroll-y","--depth-scroll-angle","--pop-angle","--pop-scale","--pop-y","--pop-z"])el.style.removeProperty(name);el.removeAttribute("data-pop-active");};
     const update=()=>{
       frame=0;
       if(!media.matches){all.forEach(clear);return;}
@@ -22,7 +22,16 @@ export function DepthScroll(){
         const rect=el.getBoundingClientRect();
         const p=Math.max(-1,Math.min(1,(h/2-(rect.top+rect.height/2))/(h/2+rect.height/2)));
         el.style.setProperty("--depth-scroll-y",(p*Math.min(24,rect.height*.065)).toFixed(1)+"px");
-        el.style.setProperty("--depth-scroll-angle",(p*13).toFixed(2)+"deg");
+        el.style.setProperty("--depth-scroll-angle",(p*25).toFixed(2)+"deg");
+        if(el.hasAttribute("data-pop-scroll")){
+          const q=Math.max(-1,Math.min(1,(h*.53-(rect.top+rect.height/2))/(h*.48+rect.height*.25)));
+          const edge=Math.abs(q);
+          el.style.setProperty("--pop-angle",(-q*18).toFixed(2)+"deg");
+          el.style.setProperty("--pop-scale",(1-edge*.115).toFixed(3));
+          el.style.setProperty("--pop-y",(-q*18).toFixed(1)+"px");
+          el.style.setProperty("--pop-z",(-edge*50).toFixed(1)+"px");
+          el.setAttribute("data-pop-active","");
+        }
       }
     };
     const schedule=()=>{if(!frame)frame=requestAnimationFrame(update);};
@@ -30,7 +39,7 @@ export function DepthScroll(){
       for(const e of entries){const el=e.target as HTMLElement;if(e.isIntersecting)visible.add(el);else{visible.delete(el);clear(el);}}
       schedule();
     },{rootMargin:"100px"});
-    const scan=()=>{document.querySelectorAll<HTMLElement>(selector).forEach(el=>{if(all.has(el))return;all.add(el);if(io)io.observe(el);else visible.add(el);});schedule();};
+    const scan=()=>{for(const el of all){if(!el.isConnected){io?.unobserve(el);all.delete(el);visible.delete(el);}}document.querySelectorAll<HTMLElement>(selector).forEach(el=>{if(all.has(el))return;all.add(el);if(io)io.observe(el);else visible.add(el);});schedule();};
     scan();
     const mo=new MutationObserver(scan);mo.observe(document.body,{childList:true,subtree:true});
     window.addEventListener("scroll",schedule,{passive:true});

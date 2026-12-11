@@ -78,7 +78,7 @@ function IndustryPanel({ industry }: { industry: Industry }) {
   const caseStudy = publishedProjects.find((p) => p.industryIds.includes(industry.id));
   return (
     <div
-      id={industry.id} data-scroll-entry
+      id={industry.id} data-pop-scroll data-depth-tilt data-scroll-entry
       className="group scroll-mt-28 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
     >
       {image&&<Link href={industry.page??"/services/"+industry.services[0]+"/"} aria-label={"Explore "+industry.name} data-depth-scroll data-scroll-image className="block aspect-[16/10] overflow-hidden"><ProjectImage image={image} className="h-full w-full object-cover motion-safe:transition-transform motion-safe:group-hover:scale-105" sizes="(min-width:1024px) 33vw, 100vw"/></Link>}

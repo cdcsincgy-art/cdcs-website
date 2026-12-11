@@ -9,7 +9,7 @@ export function ProjectCard({ project }: { project: ProjectDefinition }) {
   const hero = project.images[0] ? projectImageByFile(project.images[0]) : null;
   return (
     <Link
-      data-depth-tilt data-scroll-entry href={`/projects/${project.slug}/`}
+      data-pop-scroll data-depth-tilt data-scroll-entry href={`/projects/${project.slug}/`}
       className="depth-panel group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-navy-900/20 hover:shadow-lg hover:shadow-navy-900/10 focus-visible:-translate-y-1 focus-visible:shadow-lg focus-visible:shadow-navy-900/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
     >
       {hero && (
