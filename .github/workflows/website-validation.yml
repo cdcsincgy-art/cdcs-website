@@ -33,6 +33,8 @@ jobs:
           grep -q 'data-dimensional-hero' out/index.html
           grep -q 'data-touch-3d' out/index.html
           grep -q 'data-pop-scroll' out/index.html
+          grep -q 'data-scroll-story' out/index.html
+          grep -q 'data-story-step="2"' out/index.html
           grep -q '3D PROJECT EXPERIENCE' out/index.html
           grep -q 'data-orbit-slot="front"' out/index.html
           grep -q 'aria-label="Next project"' out/index.html

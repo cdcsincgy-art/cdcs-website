@@ -23,6 +23,22 @@ try {
     send("pointerdown",x);send("pointerup",x-110);
   });
   await page.waitForFunction(before=>document.querySelector('[data-orbit-slot="front"]')?.getAttribute("aria-label")!==before,second);
+  const story=page.locator("[data-scroll-story]");
+  await story.scrollIntoViewIfNeeded();
+  await page.waitForFunction(()=>document.querySelector("[data-scroll-story]")?.hasAttribute("data-story-ready"));
+  const scrollChapter=async i=>{
+    await page.evaluate(i=>{const step=document.querySelector('[data-story-step="'+i+'"]');if(!step)throw Error("Missing chapter");const r=step.getBoundingClientRect();window.scrollTo({top:window.scrollY+r.top+r.height/2-window.innerHeight*.70,behavior:"instant"});},i);
+    await page.waitForFunction(i=>document.querySelector("[data-scroll-story]")?.getAttribute("data-story-active")===String(i),i);
+    await page.waitForTimeout(200);
+  };
+  await scrollChapter(0);
+  const initial=await story.locator('[data-story-panel="0"]').evaluate(el=>getComputedStyle(el).transform);
+  await scrollChapter(1);
+  const changed=await story.locator('[data-story-panel="0"]').evaluate(el=>getComputedStyle(el).transform);
+  assert.notEqual(initial,changed,"Vertical scrolling must transform project scene");
+  assert.equal(await story.locator(".story-sticky").evaluate(el=>getComputedStyle(el).position),"sticky");
+  await scrollChapter(2);
+  console.log("PASS: vertical scroll alone advances all three sticky 3D chapters.");
   const card=page.locator("#capability-divisions [data-pop-scroll]").first();
   await card.scrollIntoViewIfNeeded();
   await page.waitForFunction(()=>document.querySelector("#capability-divisions [data-pop-scroll]")?.hasAttribute("data-pop-active"));

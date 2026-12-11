@@ -1,3 +1,4 @@
+import { ScrollStory } from "@/components/ScrollStory";
 import { DimensionalHero } from "@/components/DimensionalHero";
 import { SectionNavigator } from "@/components/motion/SectionNavigator";
 import { VisualProjectStrip } from "@/components/gallery/VisualProjectStrip";
@@ -285,6 +286,8 @@ export default function HomePage() {
           </ul>
         </div>
       </section>
+
+      <ScrollStory />
 
       {/* ================= CREDENTIALS (GCCI · Local Content · since 2022) ================= */}
       <section aria-labelledby="home-credentials" className="border-b border-slate-200 bg-slate-50 py-12 sm:py-16">
