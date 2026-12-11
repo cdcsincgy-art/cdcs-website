@@ -21,7 +21,7 @@ export function DepthScroll(){
         if(!el.isConnected){visible.delete(el);all.delete(el);continue;}
         const rect=el.getBoundingClientRect();
         const p=Math.max(-1,Math.min(1,(h/2-(rect.top+rect.height/2))/(h/2+rect.height/2)));
-        el.style.setProperty("--depth-scroll-y",(p*24).toFixed(1)+"px");
+        el.style.setProperty("--depth-scroll-y",(p*Math.min(24,rect.height*.065)).toFixed(1)+"px");
         el.style.setProperty("--depth-scroll-angle",(p*13).toFixed(2)+"deg");
       }
     };

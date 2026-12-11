@@ -810,7 +810,7 @@ input, textarea, select, button { font-family: inherit; }
 .orbit-card[data-orbit-slot="front"] { transform:translate3d(0,0,36px) rotateY(0deg); z-index:3; }
 .orbit-card[data-orbit-slot="left"] { transform:translate3d(-48%,0,-90px) rotateY(47deg) scale(.86); z-index:1; }
 .orbit-card[data-orbit-slot="right"] { transform:translate3d(48%,0,-90px) rotateY(-47deg) scale(.86); z-index:1; }
-.orbit-photo { aspect-ratio:4/3; overflow:hidden; border-radius:.7rem; }
+.orbit-photo { display:block; aspect-ratio:4/3; overflow:hidden; border-radius:.7rem; }
 .orbit-photo img { pointer-events:none; }
 .orbit-card-label { display:block; padding:10px 4px 4px; color:white; font-size:clamp(.65rem,2.6vw,.9rem); font-weight:700; line-height:1.35; }
 .orbit-card:not([data-orbit-slot="front"]) { filter:brightness(.72); }
