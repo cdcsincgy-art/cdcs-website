@@ -17,6 +17,7 @@ import { Analytics } from "@/components/Analytics";
 import { ContactLinkTracker } from "@/components/ContactLinkTracker";
 import { RevealObserver } from "@/components/motion/RevealObserver";
 import { ScrollEffects } from "@/components/motion/ScrollEffects";
+import { KineticTypography } from "@/components/motion/KineticTypography";
 import { DepthScroll } from "@/components/motion/DepthScroll";
 import { DimensionalEffects } from "@/components/motion/DimensionalEffects";
 import { siteConfig, ogImage } from "@/lib/site-config";
@@ -196,6 +197,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ScrollEffects />
         <DimensionalEffects />
         <DepthScroll />
+        <KineticTypography />
       </body>
     </html>
   );

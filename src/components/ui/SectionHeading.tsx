@@ -1,3 +1,5 @@
+import { KineticWords } from "@/components/ui/KineticWords";
+
 interface SectionHeadingProps {
   eyebrow?: string;
   title: string;
@@ -33,7 +35,7 @@ export function SectionHeading({
           light ? "text-white" : "text-navy-900"
         }`}
       >
-        {title}
+        <KineticWords text={title} />
       </h2>
       {description && (
         <p
