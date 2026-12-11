@@ -2,7 +2,6 @@ import { KineticWords } from "@/components/ui/KineticWords";
 import Link from "next/link";
 import { ProjectImage } from "@/components/ProjectImage";
 import { homepageHeroImage, projectImageByFile } from "@/lib/project-images";
-import { ScrollStoryMotion } from "@/components/motion/ScrollStoryMotion";
 
 const chapters=[
   {title:"Facilities that perform.",category:"01 / FACILITIES MANAGEMENT",image:homepageHeroImage,description:"Scheduled janitorial and facility cleaning programmes for commercial buildings, institutions and corporate workplaces.",href:"/services/commercial-facility-cleaning/"},
@@ -12,7 +11,6 @@ const chapters=[
 
 export function ScrollStory(){
   return <section id="scroll-experience" data-scroll-story aria-labelledby="story-title" className="scroll-story bg-navy-950 text-white">
-    <ScrollStoryMotion/>
     <div className="container-page story-intro">
       <p className="text-xs font-bold uppercase tracking-widest text-accent-400">CDCS in action</p>
       <h2 id="story-title" className="mt-3 font-heading text-3xl font-bold sm:text-5xl"><KineticWords text="Scroll through our capabilities."/></h2>
