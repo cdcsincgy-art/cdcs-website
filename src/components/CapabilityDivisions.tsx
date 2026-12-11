@@ -20,7 +20,7 @@ export function CapabilityDivisions() {
         <SectionHeading eyebrow="Our Capabilities" title="Five Divisions. One Accountable Service Partner." description="Select a capability to explore existing services or discuss a tailored scope for your facility." />
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {divisions.map((division, i) => (
-            <article data-scroll-entry key={division.id} id={division.id} className="group scroll-mt-32 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+            <article data-depth-tilt data-scroll-entry key={division.id} id={division.id} className="depth-panel group scroll-mt-32 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
               <Link href={division.links[0].href} aria-label={"Explore "+division.name} data-scroll-image className="block aspect-[16/10] overflow-hidden"><ProjectImage image={projectImageByFile(photos[i])} className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"/></Link>
               <div className="p-5 sm:p-6">
               <p className="text-xs font-bold uppercase tracking-widest text-brand-600">Division {String(i + 1).padStart(2, "0")}</p>

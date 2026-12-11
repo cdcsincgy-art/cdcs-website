@@ -44,7 +44,7 @@ export function Button({
   external = false,
   onClick,
 }: ButtonProps) {
-  const classes = `inline-flex items-center justify-center gap-2 rounded-md font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${focusRing[variant]} ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
+  const classes = `depth-button inline-flex items-center justify-center gap-2 rounded-md font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${focusRing[variant]} ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
 
   if (external || href.startsWith("http") || href.startsWith("tel:") || href.startsWith("mailto:")) {
     return (

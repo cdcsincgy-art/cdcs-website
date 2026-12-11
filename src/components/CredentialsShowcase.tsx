@@ -27,7 +27,7 @@ function yearsOperating(): number {
 }
 
 const cardCls =
-  "relative flex h-full flex-col rounded-2xl border p-6 shadow-sm sm:p-7";
+  "depth-panel relative flex h-full flex-col rounded-2xl border p-6 shadow-sm sm:p-7";
 const eyebrowCls = "text-[11px] font-bold uppercase tracking-[0.18em] text-brand-600";
 
 /**

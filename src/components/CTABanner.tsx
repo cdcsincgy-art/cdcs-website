@@ -16,11 +16,11 @@ export function CTABanner({
   whatsappMessage?: string;
 }) {
   return (
-    <section className="relative overflow-hidden bg-navy-900">
+    <section className="depth-cta relative overflow-hidden bg-navy-900">
       <div className="pointer-events-none absolute inset-0 parallax-bg bg-grid-dark opacity-40" aria-hidden />
       <div className="pointer-events-none absolute inset-0 brand-glow opacity-80" aria-hidden />
       <div className="container-page relative py-16 sm:py-20">
-        <div className="mx-auto max-w-2xl text-center">
+        <div className="depth-cta-panel mx-auto max-w-3xl text-center">
           <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">{title}</h2>
           <p className="mt-4 text-base leading-relaxed text-slate-200 sm:text-lg">{description}</p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
