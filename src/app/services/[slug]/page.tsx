@@ -251,7 +251,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                 aria-hidden
                 className="absolute -right-3 -top-3 hidden h-16 w-16 rounded-tr-2xl border-r-2 border-t-2 border-accent-500/70 sm:block"
               />
-              <div className="aspect-[4/3] overflow-hidden rounded-xl sm:aspect-[4/5] lg:aspect-[4/3]">
+              <div data-depth-scroll className="aspect-[4/3] overflow-hidden rounded-xl sm:aspect-[4/5] lg:aspect-[4/3]">
                 <ProjectImage
                   image={heroImage}
                   priority
