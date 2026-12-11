@@ -899,3 +899,29 @@ input, textarea, select, button { font-family: inherit; }
   }
 }
 @media print { .story-sticky { display:none!important; } .story-static-photo { display:block!important; } .story-step { min-height:0!important; } }
+
+/* Kinetic type: native scroll moves text as well as images. The server output
+   is always readable, with no JS and when reduced motion is requested. */
+@media(prefers-reduced-motion:no-preference) {
+  main [data-kinetic-active] {
+    animation:none;
+    translate:0 var(--text-shift,0px);
+    opacity:var(--text-opacity,1);
+    transform-origin:50% 50%;
+    transform:perspective(900px) rotateX(var(--text-angle,0deg)) scale(var(--text-scale,1));
+    transition:translate .13s ease-out, opacity .13s ease-out, transform .13s ease-out;
+  }
+  main [data-kinetic-active]:focus-within { translate:none; opacity:1; transform:none; }
+  .kinetic-word { display:inline-block; }
+  [data-kinetic-active] .kinetic-word {
+    --word-progress:clamp(0,calc(var(--text-progress,1)*1.65 - min(var(--word-index,0),12)*.05),1);
+    transform:perspective(650px) translateY(calc((1 - var(--word-progress))*36px)) rotateX(calc((1 - var(--word-progress))*42deg));
+    transform-origin:50% 100%;
+    opacity:calc(.6 + var(--word-progress)*.4);
+    transition:transform .12s ease-out,opacity .12s ease-out;
+  }
+  [data-kinetic-active]:focus-within .kinetic-word { transform:none;opacity:1; }
+}
+@media(prefers-reduced-motion:reduce),print {
+  main [data-kinetic-active], .kinetic-word { translate:none!important; transform:none!important;opacity:1!important; }
+}

@@ -1,3 +1,4 @@
+import { KineticWords } from "@/components/ui/KineticWords";
 import Link from "next/link";
 import { ProjectImage } from "@/components/ProjectImage";
 import { homepageHeroImage, projectImageByFile } from "@/lib/project-images";
@@ -14,7 +15,7 @@ export function ScrollStory(){
     <ScrollStoryMotion/>
     <div className="container-page story-intro">
       <p className="text-xs font-bold uppercase tracking-widest text-accent-400">CDCS in action</p>
-      <h2 id="story-title" className="mt-3 font-heading text-3xl font-bold sm:text-5xl">Scroll through our capabilities.</h2>
+      <h2 id="story-title" className="mt-3 font-heading text-3xl font-bold sm:text-5xl"><KineticWords text="Scroll through our capabilities."/></h2>
       <p className="mt-3 max-w-xl text-slate-300">Discover three areas of our work as you move down the page.</p>
       <span aria-hidden className="story-scroll-cue">↓ SCROLL TO EXPLORE</span>
     </div>
@@ -35,7 +36,7 @@ export function ScrollStory(){
         {chapters.map((chapter,i)=><article key={chapter.href} data-story-step={i} className="story-step">
           <div className="story-step-inner">
             <p className="text-xs font-bold tracking-widest text-accent-400">{chapter.category}</p>
-            <h3 className="mt-3 font-heading text-3xl font-bold leading-tight text-white sm:text-5xl">{chapter.title}</h3>
+            <h3 className="mt-3 font-heading text-3xl font-bold leading-tight text-white sm:text-5xl"><KineticWords text={chapter.title}/></h3>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-200">{chapter.description}</p>
             <div className="story-static-photo"><ProjectImage image={chapter.image} sizes="85vw" className="w-full rounded-xl object-cover"/></div>
             <Link href={chapter.href} className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-accent-400 hover:underline">Explore capability <span aria-hidden>↗</span></Link>

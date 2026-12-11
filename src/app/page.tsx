@@ -1,3 +1,4 @@
+import { KineticWords } from "@/components/ui/KineticWords";
 import { ScrollStory } from "@/components/ScrollStory";
 import { DimensionalHero } from "@/components/DimensionalHero";
 import { SectionNavigator } from "@/components/motion/SectionNavigator";
@@ -221,7 +222,7 @@ export default function HomePage() {
               Soft Facilities Management · Industrial Cleaning · Guyana
             </p>
             <h1 className="hero-text-rise text-pretty text-[2.15rem] font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.2rem]">
-              Facilities Management &amp; Industrial Cleaning Solutions
+              <KineticWords text="Facilities Management & Industrial Cleaning Solutions" />
             </h1>
             <p className="hero-fade-rise mt-4 font-heading text-lg font-medium text-accent-400 [--hero-delay:80ms] sm:text-xl">
               Operational Excellence. Institutional Standards.

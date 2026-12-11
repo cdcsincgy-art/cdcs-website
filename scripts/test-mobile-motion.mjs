@@ -39,6 +39,17 @@ try {
   assert.equal(await story.locator(".story-sticky").evaluate(el=>getComputedStyle(el).position),"sticky");
   await scrollChapter(2);
   console.log("PASS: vertical scroll alone advances all three sticky 3D chapters.");
+  const heading=page.locator("#capability-divisions h2").first();
+  await page.evaluate(()=>{const el=document.querySelector("#capability-divisions h2");const r=el.getBoundingClientRect();window.scrollTo({top:window.scrollY+r.top-window.innerHeight*.88,behavior:"instant"});});
+  await page.waitForFunction(()=>document.querySelector("#capability-divisions h2")?.hasAttribute("data-kinetic-active"));
+  await page.waitForTimeout(350);
+  const word=heading.locator(".kinetic-word").last();
+  const before=await word.evaluate(el=>getComputedStyle(el).transform);
+  await page.evaluate(()=>window.scrollBy({top:window.innerHeight*.38,behavior:"instant"}));
+  await page.waitForTimeout(350);
+  const after=await word.evaluate(el=>getComputedStyle(el).transform);
+  assert.notEqual(before,after,"Vertical scrolling must animate the words, not only the images");
+  console.log("PASS: scroll changes individual heading word transforms.");
   const card=page.locator("#capability-divisions [data-pop-scroll]").first();
   await card.scrollIntoViewIfNeeded();
   await page.waitForFunction(()=>document.querySelector("#capability-divisions [data-pop-scroll]")?.hasAttribute("data-pop-active"));
@@ -59,5 +70,6 @@ try {
   await quiet.goto("http://127.0.0.1:8765/",{waitUntil:"networkidle"});
   await quiet.locator("#capability-divisions [data-pop-scroll]").first().scrollIntoViewIfNeeded();
   assert.equal(await quiet.locator("#capability-divisions [data-pop-scroll]").first().evaluate(el=>getComputedStyle(el).transform),"none");
+  assert.equal(await quiet.locator("#capability-divisions h2 .kinetic-word").first().evaluate(el=>getComputedStyle(el).transform),"none");
   console.log("PASS: reduced-motion setting respected.");
 } finally {await browser.close();}
