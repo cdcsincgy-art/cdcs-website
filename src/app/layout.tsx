@@ -17,6 +17,7 @@ import { Analytics } from "@/components/Analytics";
 import { ContactLinkTracker } from "@/components/ContactLinkTracker";
 import { RevealObserver } from "@/components/motion/RevealObserver";
 import { ScrollEffects } from "@/components/motion/ScrollEffects";
+import { DimensionalEffects } from "@/components/motion/DimensionalEffects";
 import { siteConfig, ogImage } from "@/lib/site-config";
 import { services } from "@/lib/services-data";
 import { localContentCredentialLd, gcciMembership } from "@/lib/credentials";
@@ -166,7 +167,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <link rel="preconnect" href="https://www.googletagmanager.com" />
       </head>
-      <body className="antialiased">
+      <body className="antialiased cdcs-dimensional">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-md focus:bg-navy-900 focus:px-4 focus:py-3 focus:text-sm focus:font-bold focus:text-white"
@@ -192,6 +193,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ContactLinkTracker />
         <RevealObserver />
         <ScrollEffects />
+        <DimensionalEffects />
       </body>
     </html>
   );

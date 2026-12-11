@@ -1,3 +1,4 @@
+import { DimensionalHero } from "@/components/DimensionalHero";
 import { SectionNavigator } from "@/components/motion/SectionNavigator";
 import { VisualProjectStrip } from "@/components/gallery/VisualProjectStrip";
 import type { Metadata } from "next";
@@ -252,22 +253,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="hero-media">
-            <div className="hero-scroll-media relative rounded-2xl border border-white/10 bg-white/[0.04] p-2 shadow-2xl shadow-black/40">
-              <span
-                aria-hidden
-                className="absolute -left-3 -top-3 hidden h-16 w-16 rounded-tl-2xl border-l-2 border-t-2 border-accent-500/70 sm:block"
-              />
-              <div className="overflow-hidden rounded-xl">
-                <ProjectImage
-                  image={homepageHeroImage}
-                  priority
-                  sizes="(min-width: 1280px) 560px, (min-width: 1024px) 45vw, calc(100vw - 48px)"
-                  className="w-full object-cover"
-                />
-              </div>
-            </div>
-          </div>
+          <DimensionalHero />
         </div>
         <a
           href="#what-we-do"
