@@ -214,8 +214,8 @@ export default function HomePage() {
       <section className="relative overflow-hidden bg-navy-950">
         <div className="pointer-events-none absolute inset-0 parallax-bg bg-grid-dark opacity-[0.6]" aria-hidden />
         <div className="pointer-events-none absolute inset-0 brand-glow opacity-90" aria-hidden />
-        <div className="container-page relative grid gap-12 py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:py-28">
-          <div className="hero-scroll-text">
+        <div className="container-page relative grid gap-5 py-8 sm:gap-8 sm:py-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-x-12 lg:gap-y-5 lg:py-24">
+          <div className="lg:col-start-1 lg:row-start-1">
             <p className="hero-fade-rise mb-5 inline-flex items-center rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent-400">
               Soft Facilities Management · Industrial Cleaning · Guyana
             </p>
@@ -225,7 +225,10 @@ export default function HomePage() {
             <p className="hero-fade-rise mt-4 font-heading text-lg font-medium text-accent-400 [--hero-delay:80ms] sm:text-xl">
               Operational Excellence. Institutional Standards.
             </p>
-            <p className="hero-text-rise mt-5 max-w-xl text-base leading-relaxed text-slate-300 [--hero-delay:120ms] sm:text-lg">
+          </div>
+          <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1"><DimensionalHero /></div>
+          <div className="lg:col-start-1 lg:row-start-2">
+            <p className="hero-text-rise max-w-xl text-base leading-relaxed text-slate-300 [--hero-delay:120ms] sm:text-lg">
               Supporting corporate, government and industrial operations across Guyana through structured facility services, onshore industrial cleaning and scheduled maintenance programmes — delivered by supervised teams with professional equipment.
             </p>
             <div className="hero-fade-rise mt-9 flex flex-col gap-3 [--hero-delay:180ms] sm:flex-row">
@@ -253,7 +256,6 @@ export default function HomePage() {
             </div>
           </div>
 
-          <DimensionalHero />
         </div>
         <a
           href="#what-we-do"

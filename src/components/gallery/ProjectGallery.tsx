@@ -141,7 +141,7 @@ export function ProjectGallery({ categories }: { categories: ProjectCategory[] }
                 {category.images.map((image, j) => (
                   <figure
                     key={image.file}
-                    className="depth-panel mb-5 break-inside-avoid overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
+                    data-pop-scroll className="depth-panel mb-5 break-inside-avoid overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
                   >
                     <button
                       type="button"

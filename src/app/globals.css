@@ -835,3 +835,28 @@ input, textarea, select, button { font-family: inherit; }
   .orbit-card[data-orbit-slot="left"],.orbit-card[data-orbit-slot="right"] { visibility:hidden; }
   [data-depth-scroll] img { transform:none; }
 }
+
+/* Immersive scroll: continuously driven by viewport position, on touch and desktop.
+   No scroll locking; no device motion permission; content stays readable. */
+.orbit-stage { perspective:560px; aspect-ratio:1.12; }
+.orbit-card { width:65%; left:17.5%; top:10%; }
+.orbit-card[data-orbit-slot="front"] { transform:translate3d(0,0,58px) rotateY(0deg); }
+.orbit-card[data-orbit-slot="left"] { transform:translate3d(-66%,2%,-72px) rotateY(56deg) scale(.89); }
+.orbit-card[data-orbit-slot="right"] { transform:translate3d(66%,2%,-72px) rotateY(-56deg) scale(.89); }
+.orbit-card:not([data-orbit-slot="front"]) { filter:brightness(.88); }
+.orbit-showcase { padding-inline:8px; }
+.orbit-eyebrow { font-size:9px; letter-spacing:.075em; }
+@media(min-width:1024px) { .orbit-stage { perspective:850px; aspect-ratio:1.28; } }
+@media(prefers-reduced-motion:no-preference) {
+  .orbit-scene { transform:rotateX(var(--depth-scroll-angle,0deg)) rotateY(var(--orbit-drag,0deg)); }
+  [data-pop-scroll][data-pop-active] {
+    animation:none;
+    transform:perspective(850px) translate3d(0,var(--pop-y,0px),var(--pop-z,0px)) rotateX(calc(var(--pop-angle,0deg) + var(--depth-rx,0deg))) rotateY(var(--depth-ry,0deg)) scale(var(--pop-scale,1));
+    transform-origin:center center;
+    transition:transform .12s ease-out, box-shadow .2s ease-out;
+  }
+  [data-pop-scroll][data-pop-active]:focus-within { transform:none; }
+}
+@media(prefers-reduced-motion:reduce) {
+  [data-pop-scroll] { transform:none!important; }
+}

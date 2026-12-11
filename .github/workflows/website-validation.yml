@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -32,6 +32,8 @@ jobs:
           grep -q 'cdcs-dimensional' out/index.html
           grep -q 'data-dimensional-hero' out/index.html
           grep -q 'data-touch-3d' out/index.html
+          grep -q 'data-pop-scroll' out/index.html
+          grep -q '3D PROJECT EXPERIENCE' out/index.html
           grep -q 'data-orbit-slot="front"' out/index.html
           grep -q 'aria-label="Next project"' out/index.html
           grep -q 'data-depth-scroll' out/services/carpet-cleaning/index.html
@@ -67,3 +69,15 @@ jobs:
           for id in facilities-management industrial-cleaning fleet-cleaning grounds-maintenance specialized-cleaning; do
             grep -q "id=\"$id\"" out/services/index.html || exit 1
           done
+      - name: Test mobile interaction in WebKit
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps webkit
+          python3 -m http.server 8765 --directory out > /tmp/cdcs-http.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8765/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/test-mobile-motion.mjs
