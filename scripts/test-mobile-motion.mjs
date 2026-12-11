@@ -39,17 +39,19 @@ try {
   assert.equal(await story.locator(".story-sticky").evaluate(el=>getComputedStyle(el).position),"sticky");
   await scrollChapter(2);
   console.log("PASS: vertical scroll alone advances all three sticky 3D chapters.");
+  // Scroll-triggered words now use a finite CSS entrance, not continuous
+  // per-word style updates. Verify the animation starts and then settles.
   const heading=page.locator("#capability-divisions h2").first();
-  await page.evaluate(()=>{const el=document.querySelector("#capability-divisions h2");const r=el.getBoundingClientRect();window.scrollTo({top:window.scrollY+r.top-window.innerHeight*.88,behavior:"instant"});});
-  await page.waitForFunction(()=>document.querySelector("#capability-divisions h2")?.hasAttribute("data-kinetic-active"));
-  await page.waitForTimeout(350);
-  const word=heading.locator(".kinetic-word").last();
-  const before=await word.evaluate(el=>getComputedStyle(el).transform);
-  await page.evaluate(()=>window.scrollBy({top:window.innerHeight*.38,behavior:"instant"}));
-  await page.waitForTimeout(350);
-  const after=await word.evaluate(el=>getComputedStyle(el).transform);
-  assert.notEqual(before,after,"Vertical scrolling must animate the words, not only the images");
-  console.log("PASS: scroll changes individual heading word transforms.");
+  await page.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
+  await page.waitForFunction(()=>!document.querySelector("#capability-divisions h2")?.hasAttribute("data-kinetic-active"));
+  await page.evaluate(()=>{const el=document.querySelector("#capability-divisions h2");const r=el.getBoundingClientRect();window.scrollTo({top:window.scrollY+r.top-window.innerHeight*.62,behavior:"instant"});});
+  await page.waitForFunction(()=>document.querySelector("#capability-divisions h2 .kinetic-word")?.getAnimations().some(a=>a.playState==="running"));
+  const word=heading.locator(".kinetic-word").first();
+  const during=await word.evaluate(el=>getComputedStyle(el).transform);
+  assert.notEqual(during,"none","Word must animate on viewport entrance");
+  await page.waitForFunction(()=>document.querySelector("#capability-divisions h2 .kinetic-word")?.getAnimations().length===0);
+  assert.equal(await word.evaluate(el=>getComputedStyle(el).transform),"none","Word settles with no continuous transform");
+  console.log("PASS: scroll-triggered words animate and settle without per-frame updates.");
   const card=page.locator("#capability-divisions [data-pop-scroll]").first();
   await card.scrollIntoViewIfNeeded();
   await page.waitForFunction(()=>document.querySelector("#capability-divisions [data-pop-scroll]")?.hasAttribute("data-pop-active"));

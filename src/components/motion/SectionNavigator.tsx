@@ -7,6 +7,7 @@ export function SectionNavigator({sections}:{sections:Section[]}) {
   const nav=useRef<HTMLElement>(null);
   useEffect(()=>{
     let frame=0;
+    let previous:string|undefined;
     const update=()=>{
       frame=0;
       const offset=(nav.current?.getBoundingClientRect().bottom??140)+24;
@@ -15,7 +16,7 @@ export function SectionNavigator({sections}:{sections:Section[]}) {
         const el=document.getElementById(s.id);
         if(el&&el.getBoundingClientRect().top<=offset)current=s.id;
       }
-      setActive(current);
+      if(previous!==current){previous=current;setActive(current);}
     };
     const schedule=()=>{if(!frame)frame=requestAnimationFrame(update);};
     schedule();
