@@ -17,6 +17,7 @@ import { services } from "@/lib/services-data";
 import { publishedProjects, pendingHomepageProjectSlugs } from "@/lib/projects-data";
 import { trustPoints, industries, processSteps } from "@/lib/content-data";
 import {
+  homepageHeroImage,
   homepageProjectImages,
   operatingStandardsImage,
 } from "@/lib/project-images";
