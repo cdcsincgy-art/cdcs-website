@@ -31,6 +31,10 @@ jobs:
           test -f out/index.html
           grep -q 'cdcs-dimensional' out/index.html
           grep -q 'data-dimensional-hero' out/index.html
+          grep -q 'data-touch-3d' out/index.html
+          grep -q 'data-orbit-slot="front"' out/index.html
+          grep -q 'aria-label="Next project"' out/index.html
+          grep -q 'data-depth-scroll' out/services/carpet-cleaning/index.html
           grep -q 'data-depth-tilt' out/services/index.html
           grep -q 'cdcs-dimensional' out/procurement/index.html
           grep -q 'cdcs-dimensional' out/quote/index.html

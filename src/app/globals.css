@@ -798,3 +798,40 @@ input, textarea, select, button { font-family: inherit; }
   .cdcs-dimensional main > section { background-image:none!important; }
   .cdcs-dimensional .depth-panel,.depth-photo-frame,.depth-cta-panel { box-shadow:none!important; transform:none!important; }
 }
+
+/* Touch-first, genuine CSS 3D perspective carousel. All slides are real photos.
+   Vertical scrolling stays native; the horizontal gesture rotates the deck. */
+.orbit-showcase { padding:12px 0 0; }
+.orbit-eyebrow { display:flex; align-items:center; gap:8px; color:#f2b34a; font-size:10px; font-weight:700; letter-spacing:.1em; }
+.orbit-eyebrow>span:last-child { margin-left:auto; color:#cbd5e1; }
+.orbit-stage { position:relative; aspect-ratio:1.17; perspective:750px; touch-action:pan-y; user-select:none; isolation:isolate; }
+.orbit-scene { position:absolute; inset:0; transform-style:preserve-3d; transform:rotateX(var(--depth-scroll-angle,0deg)) rotateY(var(--orbit-drag,0deg)); }
+.orbit-card { position:absolute; width:68%; left:16%; top:10%; margin:0; display:flex; flex-direction:column; gap:0; text-align:left; backface-visibility:hidden; cursor:pointer; transform-style:preserve-3d; }
+.orbit-card[data-orbit-slot="front"] { transform:translate3d(0,0,36px) rotateY(0deg); z-index:3; }
+.orbit-card[data-orbit-slot="left"] { transform:translate3d(-48%,0,-90px) rotateY(47deg) scale(.86); z-index:1; }
+.orbit-card[data-orbit-slot="right"] { transform:translate3d(48%,0,-90px) rotateY(-47deg) scale(.86); z-index:1; }
+.orbit-photo { aspect-ratio:4/3; overflow:hidden; border-radius:.7rem; }
+.orbit-photo img { pointer-events:none; }
+.orbit-card-label { display:block; padding:10px 4px 4px; color:white; font-size:clamp(.65rem,2.6vw,.9rem); font-weight:700; line-height:1.35; }
+.orbit-card:not([data-orbit-slot="front"]) { filter:brightness(.72); }
+.orbit-card:focus-visible { outline:3px solid #f2b34a; outline-offset:3px; }
+.orbit-controls { display:flex; align-items:center; gap:12px; }
+.orbit-controls>button { display:grid; place-items:center; width:44px; height:44px; flex:none; border:1px solid rgb(242 179 74 / .65); border-radius:50%; background:#102c46; color:#f2b34a; font-size:1.35rem; }
+.orbit-controls>button:active { background:#e7a125; color:#071a30; }
+.orbit-dot { width:24px; height:24px; display:grid; place-items:center; }
+.orbit-dot::after { content:""; width:8px; height:8px; border-radius:50%; background:#8296ab; }
+.orbit-dot[aria-pressed="true"]::after { width:18px; border-radius:6px; background:#f2b34a; }
+.orbit-controls button:focus-visible { outline:2px solid #f2b34a; outline-offset:2px; }
+@media(min-width:1024px){ .orbit-stage { aspect-ratio:1.28; perspective:1100px; } .orbit-card{top:8%;} }
+@media(prefers-reduced-motion:no-preference) {
+  .orbit-card { transition:transform .66s cubic-bezier(.2,.75,.2,1),filter .45s; }
+  .orbit-scene { transition:transform .12s ease-out; }
+  [data-depth-scroll] { overflow:hidden; }
+  [data-depth-scroll] img { animation:none!important; transform:translate3d(0,var(--depth-scroll-y,0px),0) scale(1.16); }
+  [data-depth-scroll] .parallax-media { animation:none!important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .orbit-scene { transform:none; }
+  .orbit-card[data-orbit-slot="left"],.orbit-card[data-orbit-slot="right"] { visibility:hidden; }
+  [data-depth-scroll] img { transform:none; }
+}

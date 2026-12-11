@@ -13,7 +13,7 @@ export function ProjectCard({ project }: { project: ProjectDefinition }) {
       className="depth-panel group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-navy-900/20 hover:shadow-lg hover:shadow-navy-900/10 focus-visible:-translate-y-1 focus-visible:shadow-lg focus-visible:shadow-navy-900/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
     >
       {hero && (
-        <div className="relative aspect-[16/10] overflow-hidden bg-navy-950">
+        <div data-depth-scroll className="relative aspect-[16/10] overflow-hidden bg-navy-950">
           <ProjectImage
             image={hero}
             sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
