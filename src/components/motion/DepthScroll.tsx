@@ -42,7 +42,7 @@ export function DepthScroll(){
       const h=window.innerHeight||1;
       // Read every visible box before touching styles. Ignore nested image
       // parallax on phones: its parent card already has depth motion.
-      const measurements=Array.from(visible).filter(el=>el.isConnected).flatMap(el=>{
+      const measurements=Array.from(visible).filter(el=>el.isConnected).flatMap<{el:HTMLElement;rect:DOMRect|null;progress:number}>(el=>{
         const story=stories.get(el);
         if(story&&story.steps.length>=2){
           const a=story.steps[0].getBoundingClientRect(),b=story.steps[story.steps.length-1].getBoundingClientRect();
