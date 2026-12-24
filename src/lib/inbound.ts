@@ -1,5 +1,5 @@
 // Session-scoped marketing labels only. Never copy raw URLs, click IDs or free text.
-const codes = /^(gy_(office|fleet|build|carpet|deep|pressure|fabric|facility|mobile|grounds|floor|equipment)|gbp_profile)$/;
+const codes = /^(gy_(office|fleet|build|carpet|deep|pressure|fabric|facility|mobile|grounds|floor|equipment)|gbp|gbp_profile)$/;
 export function inbound() {
   const empty = { origin: "Unknown", campaign: "" };
   try {
@@ -9,7 +9,7 @@ export function inbound() {
     const label = q.get("utm_campaign") || "";
     const campaign = codes.test(label) ? label : "";
     const origin = src === "google" && q.get("utm_medium") === "cpc" || q.has("gclid") ? "Google Ads"
-      : src === "google" && campaign === "gbp_profile" ? "Google Maps"
+      : src === "google" && (campaign === "gbp_profile" || campaign === "gbp") ? "Google Maps"
       : src === "instagram" || /(^|\.)instagram\.com$/.test(ref) ? "Instagram"
       : src === "facebook" || /(^|\.)facebook\.com$/.test(ref) ? "Facebook"
       : src === "chatgpt.com" || /(^|\.)(chatgpt\.com|perplexity\.ai|gemini\.google\.com|copilot\.microsoft\.com)$/.test(ref) ? "AI search"
