@@ -89,7 +89,7 @@ function loadInitialState(): WizardState {
       ...saved,
       step: serviceOk ? Math.min(Math.max(Number(saved.step) || 1, 1), TOTAL_STEPS) : 1,
       serviceId: serviceOk ? saved.serviceId ?? null : null,
-      answers: (saved.answers as Answers) ?? {},
+      answers: { ...((saved.answers as Answers) ?? {}), ...((saved.answers as Answers)?.serviceMode ? { serviceMode: "Mobile (we come to you)" } : {}) },
       addOns: Array.isArray(saved.addOns) ? saved.addOns : [],
       estimatorNotes: typeof saved.estimatorNotes === "string" ? saved.estimatorNotes : "",
       reference: typeof saved.reference === "string" ? saved.reference : null,
@@ -171,7 +171,7 @@ export function Estimator() {
     trackEvent("estimator_started");
   }, [mounted]);
 
-  // WashCare deep-link prefill — e.g. /estimate/?service=mobile-detailing&washcare=1&mode=bay
+  // WashCare deep-link prefill — e.g. /estimate/?service=mobile-detailing&washcare=1&mode=mobile
   // from the /washcare/ page or a service page's "Estimate Your WashCare Plan"
   // CTA. Only applies to a genuinely fresh session (no service chosen yet) so
   // it never overwrites an in-progress estimate. `washcare=1` alone (with no
@@ -197,9 +197,7 @@ export function Estimator() {
     const extra: Answers = {};
     if (washcareIntent && svc.group === "mobile_detailing") {
       extra.planType = "WashCare recurring plan";
-      const mode = params.get("mode");
-      if (mode === "bay") extra.serviceMode = "Washbay (drop-off at CDCS)";
-      else if (mode === "mobile") extra.serviceMode = "Mobile (we come to you)";
+      extra.serviceMode = "Mobile (we come to you)";
     }
     selectService(svc.id, Object.keys(extra).length ? extra : undefined);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- one-shot on mount, reads window.location directly
@@ -262,9 +260,7 @@ export function Estimator() {
     const channel =
       grp === "fleet_washing"
         ? "fleet"
-        : String(state.answers.serviceMode ?? "").toLowerCase().includes("washbay")
-          ? "bay"
-          : "mobile";
+        : "mobile";
     const freq = grp === "fleet_washing" ? fleetFreq : String(state.answers.washcareFrequency ?? "");
     const key = `${service.id}|${channel}|${freq}`;
     if (washcareSelectedRef.current !== key) {

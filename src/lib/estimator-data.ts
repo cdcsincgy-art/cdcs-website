@@ -236,7 +236,7 @@ export const questionSets: Record<EstimatorGroupId, EstimatorQuestion[]> = {
   mobile_detailing: [
     { id: "focusService", label: "Focus", type: "select", options: ["Full wash / detail", "Engine wash only", "Undercarriage wash only", "Headlight restoration only", "Buffing & polishing only", "Odor treatment only"], optional: true },
     { id: "planType", label: "One-time service or a WashCare recurring plan?", type: "select", options: ["One-time service", "WashCare recurring plan"], showWhen: { questionId: "focusService", equalsAny: ["Full wash / detail"] } },
-    { id: "serviceMode", label: "Where will the work happen?", type: "select", options: ["Mobile (we come to you)", "Washbay (drop-off at CDCS)"] },
+    { id: "serviceMode", label: "Where will the work happen?", type: "select", options: ["Mobile (we come to you)"] },
     { id: "vehicleClass", label: "Vehicle type", type: "select", options: ["Small car / sedan", "SUV", "Pickup", "Large SUV / 7-seater", "Canter / light commercial", "Other"] },
     { id: "washPackage", label: "Wash package", type: "select", options: ["Interior + exterior", "Exterior only"], showWhen: { questionId: "focusService", equalsAny: ["Full wash / detail"] } },
     { id: "washcareFrequency", label: "Washes per month", type: "select", options: ["2 washes / month", "4 washes / month", "8 washes / month"], showWhen: { questionId: "planType", equalsAny: ["WashCare recurring plan"] } },
@@ -245,7 +245,7 @@ export const questionSets: Record<EstimatorGroupId, EstimatorQuestion[]> = {
     { id: "petHair", label: "Pet hair", type: "boolean" },
     { id: "heavyStains", label: "Heavy interior stains", type: "boolean" },
     { id: "odor", label: "Odor to treat", type: "boolean" },
-    { id: "serviceLocation", label: "Vehicle location (or 'CDCS washbay')", type: "text", placeholder: "e.g. Georgetown, Region 4", fillsLocation: true },
+    { id: "serviceLocation", label: "Vehicle location for mobile service", type: "text", placeholder: "e.g. Georgetown, Region 4", fillsLocation: true },
   ],
 
   fleet_washing: [
@@ -260,7 +260,7 @@ export const questionSets: Record<EstimatorGroupId, EstimatorQuestion[]> = {
   ],
 
   carpet_upholstery: [
-    { id: "serviceMode", label: "Where will the cleaning happen?", type: "select", options: ["Mobile (we come to you)", "Drop-off at CDCS"] },
+    { id: "serviceMode", label: "Where will the cleaning happen?", type: "select", options: ["Mobile (we come to you)"] },
     { id: "itemType", label: "What are we cleaning?", type: "select", options: ["Carpet", "Rug", "Sofa", "Armchair / dining chair", "Office chair", "Mattress", "Vehicle seats / interior"] },
     { id: "sofaConfig", label: "Sofa configuration", type: "select", options: ["1-seater", "2-seater", "3-seater", "2-1-1 set", "3-2-1 set", "Large sectional"], showWhen: { questionId: "itemType", equalsAny: ["Sofa"] } },
     { id: "mattressSize", label: "Mattress size", type: "select", options: ["Single", "Double", "Queen", "King"], showWhen: { questionId: "itemType", equalsAny: ["Mattress"] } },

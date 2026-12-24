@@ -9,7 +9,6 @@ import {
   IconCalendar,
   IconClock,
   IconShield,
-  IconMapPin,
   IconTruck,
   IconCar,
   IconClipboard,
@@ -18,7 +17,6 @@ import {
 import { siteConfig } from "@/lib/site-config";
 import { pageLd, socialMetadata } from "@/lib/seo";
 import {
-  bayExample,
   mobileExample,
   fleetExample,
   washcareCapPct,
@@ -27,7 +25,7 @@ import {
 
 const WASHCARE_TITLE = "WashCare — Recurring Vehicle Care Plans | CDCS Inc.";
 const WASHCARE_DESCRIPTION =
-  "WashCare by CDCS Inc.: scheduled vehicle washing plans in Guyana — Washbay, Mobile, and Fleet — with predictable monthly pricing and no rebooking.";
+  "WashCare by CDCS Inc.: scheduled vehicle washing plans in Guyana — Mobile and Fleet — with predictable monthly pricing and no rebooking.";
 
 export const metadata: Metadata = {
   title: { absolute: WASHCARE_TITLE },
@@ -55,23 +53,6 @@ const pageJsonLd = pageLd({
 // with what the estimator quotes.
 // ---------------------------------------------------------------------------
 
-const bay = {
-  sedan: {
-    p2: bayExample("Small car / sedan", "2 washes / month"),
-    p4: bayExample("Small car / sedan", "4 washes / month"),
-    p8: bayExample("Small car / sedan", "8 washes / month"),
-  },
-  suv: {
-    p2: bayExample("SUV", "2 washes / month"),
-    p4: bayExample("SUV", "4 washes / month"),
-    p8: bayExample("SUV", "8 washes / month"),
-  },
-  pickup: {
-    p2: bayExample("Pickup", "2 washes / month"),
-    p4: bayExample("Pickup", "4 washes / month"),
-    p8: bayExample("Pickup", "8 washes / month"),
-  },
-};
 
 const mobile = {
   standard: {
@@ -98,7 +79,6 @@ const fleet = {
 // ---------------------------------------------------------------------------
 
 const HERO_ESTIMATE_HREF = "/estimate/?washcare=1";
-const BAY_ESTIMATE_HREF = "/estimate/?service=mobile-detailing&washcare=1&mode=bay";
 const MOBILE_ESTIMATE_HREF = "/estimate/?service=mobile-detailing&washcare=1&mode=mobile";
 const FLEET_ESTIMATE_HREF = "/estimate/?service=fleet-washing&washcare=1";
 const WHATSAPP_HREF = siteConfig.contact.whatsappHrefWithMessage(
@@ -114,7 +94,6 @@ const whyWashcare = [
 ];
 
 const channels = [
-  { id: "bay", icon: IconMapPin, title: "WashCare Bay", text: "Drop your vehicle at the CDCS washbay on a set monthly schedule." },
   { id: "mobile", icon: IconCar, title: "WashCare Mobile", text: "We come to you — a scheduled wash at your home or workplace." },
   { id: "fleet", icon: IconTruck, title: "WashCare Fleet", text: "A scheduled washing programme for company vehicles and commercial fleets." },
 ];
@@ -153,11 +132,11 @@ const rules = [
 const faqItems = [
   {
     q: "What is WashCare?",
-    a: "WashCare is CDCS Inc.'s scheduled vehicle-care programme. Instead of booking a wash each time, your vehicle or fleet is washed on a fixed monthly schedule — at the CDCS washbay, by a mobile visit, or under a fleet programme.",
+    a: "WashCare is CDCS Inc.'s scheduled vehicle-care programme. Instead of booking a wash each time, your vehicle or fleet is washed on a fixed monthly schedule — at your home, workplace or fleet yard.",
   },
   {
-    q: "Can I choose Bay or Mobile?",
-    a: "Yes. WashCare Bay is a scheduled drop-off at the CDCS washbay; WashCare Mobile brings the same scheduled wash to your home or workplace, within our service area. Pick whichever suits you when you set up your plan.",
+    q: "Where are WashCare services provided?",
+    a: "CDCS is mobile only. We visit suitable homes, workplaces and fleet yards by appointment. Send your location so we can confirm access and availability.",
   },
   {
     q: "What if my vehicle needs more than a wash?",
@@ -169,7 +148,7 @@ const faqItems = [
   },
   {
     q: "How is my exact WashCare price calculated?",
-    a: "Your plan is priced from your vehicle type, chosen channel (Bay or Mobile), and washes per month, using CDCS's standard WashCare rates — the same rates shown on this page. Get your exact monthly figure in the estimator.",
+    a: "Your plan is priced from your vehicle type, service location, and washes per month, using CDCS's standard WashCare rates — the same rates shown on this page. Get your exact monthly figure in the estimator.",
   },
   {
     q: "Does WashCare Fleet get a volume discount?",
@@ -238,10 +217,10 @@ export default function WashCarePage() {
         </div>
       </section>
 
-      {/* ================= THREE CHANNELS (quick nav) ================= */}
+      {/* ================= TWO CHANNELS (quick nav) ================= */}
       <section className="bg-white py-14 sm:py-16">
         <div className="container-page">
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2">
             {channels.map((c) => {
               const Icon = c.icon;
               return (
@@ -291,67 +270,13 @@ export default function WashCarePage() {
         </div>
       </section>
 
-      {/* ================= WASHCARE BAY ================= */}
-      <section id="bay" className="bg-white py-16 sm:py-24">
-        <div className="container-page">
-          <SectionHeading
-            eyebrow="WashCare Bay"
-            title="Scheduled Washbay Maintenance"
-            description="Drop your vehicle at the CDCS washbay on a set monthly schedule. 4 washes a month is the plan most customers choose, with 2 or 8 a month also available."
-          />
-          <div className="mt-10 grid gap-4 sm:grid-cols-3">
-            {[
-              { label: "Small Car / Sedan", d: bay.sedan },
-              { label: "SUV", d: bay.suv },
-              { label: "Pickup", d: bay.pickup },
-            ].map(({ label, d }) => (
-              <div key={label} className="rounded-xl border-2 border-slate-200 bg-white p-5 shadow-sm">
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-500">{label}</p>
-                <p className="font-heading mt-2 text-2xl font-extrabold leading-tight text-navy-900">{d.p4.formatted}</p>
-                <p className="mt-1 text-xs text-slate-500">
-                  4 scheduled washbay washes / month
-                  {d.p4.savingPct ? ` · saves ${d.p4.savingPct}% vs one-time` : ""}
-                </p>
-                <dl className="mt-3 space-y-1.5 border-t border-slate-100 pt-3 text-xs">
-                  <div className="flex justify-between gap-3">
-                    <dt className="text-slate-500">2× / month</dt>
-                    <dd className="font-semibold text-navy-900">{d.p2.formatted}</dd>
-                  </div>
-                  <div className="flex justify-between gap-3">
-                    <dt className="text-slate-500">8× / month</dt>
-                    <dd className="font-semibold text-navy-900">{d.p8.formatted}</dd>
-                  </div>
-                </dl>
-              </div>
-            ))}
-          </div>
-          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-slate-600">
-            Prices shown are for a standard interior &amp; exterior wash in normal condition.
-            Exterior-only, other vehicle types, and larger vehicles are priced in the estimator.
-            Specialist services — extraction, engine washing, buffing, headlight restoration, and
-            similar work — can be added to any visit separately.
-          </p>
-          <div className="mt-6">
-            <WashCareCta
-              href={BAY_ESTIMATE_HREF}
-              event="washcare_cta_clicked"
-              params={{ cta: "bay_estimate", channel: "bay" }}
-              variant="primary"
-              icon={<IconArrowRight className="h-4 w-4" />}
-            >
-              Estimate My WashCare Plan
-            </WashCareCta>
-          </div>
-        </div>
-      </section>
-
       {/* ================= WASHCARE MOBILE ================= */}
       <section id="mobile" className="bg-slate-50 py-16 sm:py-24">
         <div className="container-page">
           <SectionHeading
             eyebrow="WashCare Mobile"
             title="We Come to You"
-            description="A scheduled wash at your home or workplace in Georgetown, within our mobile service area — no driving to a washbay, no waiting."
+            description="A scheduled wash at your home or workplace in Georgetown, within our mobile service area."
           />
           <div className="mt-10 grid gap-4 sm:grid-cols-2">
             {[

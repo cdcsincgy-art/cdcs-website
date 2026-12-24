@@ -150,7 +150,7 @@ export default function ContactPage() {
                     <IconMapPin className="h-5 w-5" />
                   </span>
                   <span>
-                    <span className="block text-xs font-bold uppercase tracking-wider text-slate-500">Location</span>
+                    <span className="block text-xs font-bold uppercase tracking-wider text-slate-500">Service base</span>
                     <span className="block text-base font-bold text-navy-900">{siteConfig.location.display}</span>
                   </span>
                 </div>
@@ -233,7 +233,7 @@ export default function ContactPage() {
             </p>
             <ul className="mt-6 space-y-2.5">
               {[
-                "On-site service — we come to your property, yard, or facility",
+                "Mobile service only — we come to you. No walk-ins or vehicle drop-offs.",
                 "One-time projects and recurring contracts",
                 "Scheduling around your operating hours",
               ].map((point) => (

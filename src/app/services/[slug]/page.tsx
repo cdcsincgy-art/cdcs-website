@@ -931,7 +931,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                         <dt className="font-bold text-navy-900">Mobile vehicle washing</dt>
                         <dd className="mt-1 text-sm leading-relaxed text-slate-700">
                           The same wash, brought to your home or workplace in Georgetown where
-                          scheduling and logistics permit, instead of a drop-off.
+                          scheduling and logistics permit.
                         </dd>
                       </div>
                       <div>
@@ -982,7 +982,6 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                         "Exterior vehicle washing — body, glass, wheels, tyres, and trim",
                         "Interior & exterior washing — adds vacuuming, seats, mats, and surfaces",
                         "Mobile vehicle washing — we come to your home or workplace",
-                        "Washbay vehicle washing — drop the vehicle at CDCS",
                         "SUV & pickup washing — priced to the larger body and ride height",
                         "Truck & commercial-vehicle washing — single vehicles here, fleets via fleet washing",
                         "WashCare recurring washing — the same wash on a set monthly schedule",
@@ -1003,14 +1002,14 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                     <p>
                       WashCare is CDCS Inc.&apos;s recurring vehicle-washing programme. Instead of
                       booking each wash, an eligible vehicle is washed on a set monthly schedule —
-                      at the CDCS washbay or by mobile service where available — so it stays
+                      at your agreed location — so it stays
                       consistently clean and recurring vehicle care is easier to plan.
                     </p>
                     <ul className="grid gap-x-8 gap-y-2 sm:grid-cols-2">
                       {[
                         "Scheduled recurring service — a fixed number of washes each month",
                         "A consistent vehicle appearance week to week",
-                        "Washbay or mobile options where applicable",
+                        "Mobile service by appointment",
                         "Suitable for eligible private vehicles",
                         "Commercial and fleet arrangements handled separately",
                         "Simpler recurring vehicle-care planning and one monthly figure",
@@ -1032,7 +1031,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                       <Link href="/washcare/" className="font-semibold text-brand-600 hover:underline">
                         WashCare plans and pricing
                       </Link>{" "}
-                      for Bay, Mobile, and Fleet.
+                      for Mobile and Fleet.
                     </p>
                     <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                       <Button
