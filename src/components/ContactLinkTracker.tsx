@@ -1,5 +1,6 @@
 "use client";
 
+import { inbound, entryLabel } from "@/lib/inbound";
 import { useEffect } from "react";
 import { trackEvent, trackContactClick, type ContactMethod } from "@/lib/analytics";
 
@@ -56,6 +57,7 @@ function linkLocation(anchor: Element): string {
 
 export function ContactLinkTracker() {
   useEffect(() => {
+    inbound();
     function onClick(event: MouseEvent) {
       const el = event.target;
       if (!(el instanceof Element)) return;
@@ -74,6 +76,17 @@ export function ContactLinkTracker() {
       const method = classify(href);
       if (!method) return;
 
+      if (method === "whatsapp" && entryLabel() !== "Unknown") {
+        try {
+          const url = new URL(anchor.href);
+          const message = url.searchParams.get("text") || "";
+          if (url.hostname === "wa.me" && !message.includes("[Source ")) {
+            url.searchParams.set("text", (message + "\n[Source " + entryLabel() + "]").trim());
+            anchor.href = url.toString();
+            window.setTimeout(() => anchor.setAttribute("href", href), 0);
+          }
+        } catch { /* Leave the original contact link usable. */ }
+      }
       trackContactClick(method, { link_location: linkLocation(anchor) });
     }
 

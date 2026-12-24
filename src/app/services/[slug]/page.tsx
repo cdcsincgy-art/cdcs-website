@@ -59,6 +59,18 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
   const service = getServiceBySlug(slug);
   if (!service) notFound();
 
+  const buying: Record<string, [string,string]> = {
+    "commercial-janitorial-cleaning": ["How can I compare two office cleaning bids in Georgetown?", "Ask each contractor to price the same room list, visits per week, washroom checks and consumables. Separate periodic carpet and floor care from the monthly fee and agree who signs off each visit."],
+    "carpet-cleaning": ["Can I book a steam cleaner for an occupied office?", "CDCS provides a cleaning service. Share the carpet type, approximate floor area, stains, ventilation and reopening time. We can discuss extraction suitability and a phased plan to keep dry routes open."],
+    "post-construction-cleaning": ["What should a contractor send before handover cleaning?", "Share the handover date, floor finishes, photos of residue and a list of rooms still in use by trades. Identify who removes debris and whether a return visit after snagging is needed."],
+    "fleet-washing": ["How do I request a recurring truck wash price?", "List units by vehicle type, typical return times, yard location and wash frequency. Include photos of the wash area and details of water access and approved drainage so the site can be assessed."],
+    "commercial-facility-cleaning": ["Can I include tile polishing and grounds care in a facilities request?", "List indoor floor care and outdoor weeding separately. Include floor finish, area, access and desired frequency. CDCS can assess each item before confirming what belongs in the agreement."],
+    "pressure-washing": ["What changes the price of a building wash?", "Surface finish, height, access, drainage and nearby vehicles all affect the scope. Send a wide view and a close-up so we can identify what needs an on-site check."],
+    "deep-cleaning": ["How should I scope a one-off deep clean?", "Send room counts, photos, location and preferred access times. Flag occupied rooms, furniture moves and any separate carpet or upholstery work before the visit."],
+    "upholstery-fabric-extraction": ["How do I get a quote for office chairs?", "Send the chair count, a photo of each material, any fabric care labels and your required return-to-use time. Group different chair styles separately."]
+  };
+  const extra = buying[slug];
+  const questions = extra ? [...(service.faq || []), {q:extra[0],a:extra[1]}] : service.faq;
   const Icon = serviceIconMap[service.icon];
   const heroImage =
     serviceHeroImage(service.slug) ??
@@ -165,12 +177,12 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
         { "@type": "ListItem", position: 3, name: service.title, item: serviceUrl },
       ],
     },
-    ...(service.faq
+    ...(questions
       ? [
           {
             "@context": "https://schema.org",
             "@type": "FAQPage",
-            mainEntity: service.faq.map((f) => ({
+            mainEntity: questions.map((f) => ({
               "@type": "Question",
               name: f.q,
               acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -1320,7 +1332,8 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
       )}
 
       {/* FAQ (optional per-service) */}
-      {service.faq && <Faq items={service.faq} />}
+      {questions && <Faq items={questions} />}
+      {extra && <div className="mx-auto max-w-5xl px-6 py-6"><Link className="inline-flex min-h-12 items-center rounded-lg bg-navy-900 px-5 font-bold text-white" href={quoteHref}>Request a quote for this service →</Link></div>}
 
       {/* Insights / resources — helpful context, kept subordinate to the CTA */}
       {relatedInsights.length > 0 && (

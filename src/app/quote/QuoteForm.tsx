@@ -1,5 +1,6 @@
 "use client";
 
+import { entryLabel } from "@/lib/inbound";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { services } from "@/lib/services-data";
 import { siteConfig } from "@/lib/site-config";
@@ -116,6 +117,7 @@ export function QuoteForm() {
 
     const form = e.currentTarget;
     const data = new FormData(form);
+    data.set("discovery", entryLabel());
 
     // 1. Validate before doing anything else. If it fails we surface the
     //    errors and stop — no request, no success state.
@@ -204,6 +206,7 @@ export function QuoteForm() {
     const subject = `Quote Request — ${summary[0][1] || "New Lead"} (${summary[4][1] || "Service"})`;
     const photo = data.get("photos");
     const body =
+      "Discovery: " + entryLabel() + "\n" +
       summary.map(([label, value]) => `${label}: ${value || "—"}`).join("\n") +
       (photo instanceof File && photo.name
         ? "\n\nNote: please attach your photo(s) to this email before sending."
