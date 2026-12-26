@@ -28,6 +28,10 @@ const STAGING_OUT = "staging/images/projects";
 // jpg  = also emit a .jpg fallback (image is used as a page hero -> <picture>)
 // q    = webp quality override
 const jobs = [
+  {"in":"IMG_5199.jpeg","out":"carpet-gallery/office-carpet-rotary-cleaning","maxW":900,"widths":[480],"crop":{"left":100,"top":85,"width":930,"height":1240},"blur":[{"left":364,"top":385,"width":75,"height":60},{"left":676,"top":452,"width":92,"height":46}]},
+  {"in":"IMG_5198.jpeg","out":"carpet-gallery/office-carpet-crew","maxW":900,"widths":[480],"crop":{"left":0,"top":42,"width":1152,"height":960},"blur":[{"left":182,"top":564,"width":277,"height":90},{"left":0,"top":915,"width":245,"height":145}]},
+  {"in":"IMG_5187.jpeg","out":"carpet-gallery/red-office-carpet-detail","maxW":900,"widths":[480],"crop":{"left":260,"top":35,"width":888,"height":1110},"blur":[{"left":613,"top":228,"width":95,"height":118},{"left":737,"top":454,"width":240,"height":70}]},
+  {"in":"IMG_4920.jpeg","out":"commercial-cleaning/cdcs-site-crew","maxW":900,"widths":[480],"crop":{"left":193,"top":328,"width":768,"height":640},"blur":[{"left":622,"top":481,"width":51,"height":62},{"left":381,"top":586,"width":68,"height":45},{"left":483,"top":575,"width":26,"height":19},{"left":581,"top":632,"width":70,"height":45},{"left":908,"top":703,"width":74,"height":49},{"left":65,"top":701,"width":86,"height":47}]},
   // ---- Commercial & Janitorial Cleaning ----
   { in: "IMG_2759.jpeg", out: "commercial-cleaning/commercial-cleaning-facility-interior", maxW: 1600, widths: [480, 960], jpg: true },
   { in: "IMG_2762.jpeg", out: "commercial-cleaning/janitorial-restroom-cleaning", maxW: 1100, widths: [480, 800], jpg: true },
