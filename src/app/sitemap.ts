@@ -3,6 +3,7 @@ import { sectorCapabilities } from "@/lib/sector-capabilities";
 import { services } from "@/lib/services-data";
 import { insightArticles } from "@/lib/insights-data";
 import { publishedProjects } from "@/lib/projects-data";
+import { projectCategories } from "@/lib/project-images";
 import { siteConfig } from "@/lib/site-config";
 
 export const dynamic = "force-static";
@@ -47,11 +48,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
           ? 0.6
           : 0.8;
 
+  // List only public gallery photos. Exclude drafts, preview categories and size variants.
+  const galleryPhotos = Array.from(new Set(
+    projectCategories
+      .filter((category) => !category.pendingClientApproval)
+      .flatMap((category) => category.images.map((image) => `${siteConfig.url}${image.file}.webp`)),
+  ));
+
   const entries: MetadataRoute.Sitemap = [...staticRoutes, ...serviceRoutes, ...projectRoutes].map(
     (route) => ({
       url: `${siteConfig.url}${route}`,
       changeFrequency: route === "/" ? "weekly" : "monthly",
       priority: priorityFor(route),
+      ...(route === "/our-work/" ? { images: galleryPhotos } : {}),
     }),
   );
 
