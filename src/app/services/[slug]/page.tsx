@@ -1341,7 +1341,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
 
       {/* FAQ (optional per-service) */}
       {questions.length > 0 && <Faq items={questions} />}
-      {extra && <div className="mx-auto max-w-5xl px-6 py-6"><Link className="inline-flex min-h-12 items-center rounded-lg bg-navy-900 px-5 font-bold text-white" href={quoteHref}>Request a quote for this service →</Link></div>}
+      {(buying[slug] || planning[slug]) && <div className="mx-auto max-w-5xl px-6 py-6"><Link className="inline-flex min-h-12 items-center rounded-lg bg-navy-900 px-5 font-bold text-white" href={quoteHref}>Request a quote for this service →</Link></div>}
 
       {/* Insights / resources — helpful context, kept subordinate to the CTA */}
       {relatedInsights.length > 0 && (
