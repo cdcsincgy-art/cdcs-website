@@ -69,8 +69,17 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
     "deep-cleaning": ["How should I scope a one-off deep clean?", "Send room counts, photos, location and preferred access times. Flag occupied rooms, furniture moves and any separate carpet or upholstery work before the visit."],
     "upholstery-fabric-extraction": ["How do I get a quote for office chairs?", "Send the chair count, a photo of each material, any fabric care labels and your required return-to-use time. Group different chair styles separately."]
   };
-  const extra = buying[slug];
-  const questions = extra ? [...(service.faq || []), {q:extra[0],a:extra[1]}] : service.faq;
+  const planning: Record<string, [string, string]> = {
+    "mobile-detailing": ["Can you prepare rental cars between returns and pickups in Georgetown?","Send CDCS the vehicle count, return times and next pickup for each car. Flag seats needing extraction so we can discuss drying time before confirming the handover order."],
+    "car-wash-mobile-vehicle-washing": ["Where do I take my vehicle for a mobile wash in Georgetown?","CDCS comes to your location. Send the area, vehicle type and a photo of the parking space so we can check access, water supply and drainage before arranging a visit."],
+    "deep-cleaning": ["What should a property manager send for a Georgetown rental handover?","Share the key collection window, next viewing time, room count and photos of the kitchen, bathrooms and floors. List any appliances, upholstered furniture or carpets that need separate attention so they can be included in the quote."],
+    "commercial-janitorial-cleaning": ["How do I request a recurring office cleaning quote in Georgetown, Guyana?","Send CDCS the building location, approximate floor area, staff count, washroom count and access hours. Include how often you need cleaning and who supplies consumables. A walkthrough can confirm the scope before you compare monthly fees."],
+    "fleet-washing": ["Can CDCS wash part of a fleet while other vehicles stay on the road?","Share your vehicle list, yard location, return windows and dispatch order. We can assess a phased wash schedule around those windows after checking water access and approved drainage at the yard."],
+  };
+  const questions = [...(service.faq || [])];
+  for (const pair of [buying[slug], planning[slug]]) {
+    if (pair && !questions.some(item => item.q === pair[0])) questions.push({ q: pair[0], a: pair[1] });
+  }
   const Icon = serviceIconMap[service.icon];
   const heroImage =
     serviceHeroImage(service.slug) ??
@@ -177,7 +186,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
         { "@type": "ListItem", position: 3, name: service.title, item: serviceUrl },
       ],
     },
-    ...(questions
+    ...(questions.length > 0
       ? [
           {
             "@context": "https://schema.org",
@@ -1331,7 +1340,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
       )}
 
       {/* FAQ (optional per-service) */}
-      {questions && <Faq items={questions} />}
+      {questions.length > 0 && <Faq items={questions} />}
       {extra && <div className="mx-auto max-w-5xl px-6 py-6"><Link className="inline-flex min-h-12 items-center rounded-lg bg-navy-900 px-5 font-bold text-white" href={quoteHref}>Request a quote for this service →</Link></div>}
 
       {/* Insights / resources — helpful context, kept subordinate to the CTA */}
