@@ -106,6 +106,10 @@ export function Footer() {
         <div className="container-page flex flex-col items-center justify-between gap-3 pb-16 pt-5 text-xs text-slate-400 sm:flex-row lg:py-5">
           {/* companyName already ends with "Inc." — no extra period. */}
           <p>© {year} {siteConfig.companyName} All rights reserved.</p>
+          <div className="flex flex-wrap justify-center gap-4">
+            <Link className="underline underline-offset-4 hover:text-white" href="/privacy-policy/">Privacy Policy</Link>
+            <Link className="underline underline-offset-4 hover:text-white" href="/data-deletion/">Customer Data Deletion</Link>
+          </div>
           <p>Based in Georgetown · Serving Demerara-Mahaica and across Guyana</p>
         </div>
       </div>

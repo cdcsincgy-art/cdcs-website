@@ -32,6 +32,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/estimate/",
     "/quote/",
     "/contact/",
+    "/privacy-policy/",
+    "/data-deletion/",
   ];
 
   const serviceRoutes = services.map((s) => `/services/${s.slug}/`);
