@@ -1,6 +1,6 @@
 "use client";
 import {useState,useRef,useEffect,type FormEvent} from "react";
-import {siteConfig} from "@/lib/site-config";
+
 import {trackEvent} from "@/lib/analytics";
 import {inbound} from "@/lib/inbound";
 const choices=["Office & janitorial cleaning","Deep cleaning","Carpet & upholstery","Post-construction cleaning","Fleet washing","Mobile detailing","Pressure washing","Floor care","Grounds maintenance","Other cleaning"];
@@ -10,7 +10,7 @@ export default function Start(){
  const lock=useRef(false),ref=useRef(""),panel=useRef<HTMLDivElement>(null);
  useEffect(()=>{document.title="Request a mobile cleaning quote | CDCS Guyana";const q=new URLSearchParams(location.search),code=q.get("utm_campaign")||"";if(/^(gy_(mobile|office|fleet|carpet|build|deep|pressure|fabric|grounds|floor)|gbp_profile|cdcs-[a-f0-9]{12})$/.test(code))tagged(code);const index=["office","deep","carpet","build","fleet","detail","pressure","floor","grounds"].indexOf(q.get("service")||"");if(index>=0)pick(choices[index]);},[]);
  useEffect(()=>{if(sent)panel.current?.focus()},[sent]);
- const endpoint=siteConfig.quoteFormEndpoint;
+ const endpoint="https://staff.cdcsincgy.com/quote-request";
  async function submit(e:FormEvent<HTMLFormElement>){
  e.preventDefault();if(lock.current||sent)return;
  const data=new FormData(e.currentTarget),field=(n:string)=>String(data.get(n)||"").trim();
@@ -19,13 +19,15 @@ export default function Start(){
  if(field("preferredContact")==="Email"&&!field("email")){warn("Enter an email address or choose phone or WhatsApp.");return}
  lock.current=true;setBusy(true);warn("");
  const internal=field("fullName")==="CDCS INTERNAL TEST"&&field("email")==="admin@cdcsincgy.com"&&field("phone").replace(/\D/g,"")==="5926252141";
- const key=ref.current||((internal?"TEST-GY-":"GY-")+crypto.randomUUID().slice(0,8).toUpperCase());ref.current=key;
+ const key=ref.current||((internal?"TEST-GY-":"GY-")+crypto.randomUUID().replaceAll("-","").slice(0,16).toUpperCase());ref.current=key;
  const q=new URLSearchParams(location.search),src=q.get("utm_source")?.toLowerCase(),ch=src==="facebook"?"Facebook":src==="instagram"?"Instagram":src==="whatsapp"?"WhatsApp":src==="google"&&tag==="gbp_profile"?"Google Maps":inbound().origin;
  data.set("discovery",ch+" / "+tag);data.set("campaignCode",tag);data.set("reference",key);data.set("route","Website form");data.set("_subject","CDCS Request a Quote | "+key);
  try{
- const r=await fetch(endpoint,{method:"POST",headers:{Accept:"application/json"},body:data,signal:AbortSignal.timeout(20000)});
+ const form=Object.fromEntries(data.entries());
+ delete form.route;delete form._subject;
+ const r=await fetch(endpoint,{method:"POST",redirect:"error",credentials:"omit",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(form),signal:AbortSignal.timeout(20000)});
  const response=await r.json();
- if(!r.ok||!response||response.ok===false||response.errors?.length||response.error)throw Error();
+ if(!r.ok||!response||response.ok!==true||response.reference!==key)throw Error();
  finish(key);
  }catch{warn("We couldn’t confirm delivery. Please WhatsApp us with reference "+key+" so we can check before you resubmit.");lock.current=false}
  finally{setBusy(false)}
