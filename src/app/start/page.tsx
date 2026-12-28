@@ -34,7 +34,7 @@ export default function Start(){
  <style>{`
  .cdStart{background:#eef3f1;padding:clamp(24px,5vw,74px) 5% 90px;color:#0b2439}
  .cdStart .csWrap{max-width:1110px;margin:auto;display:grid;grid-template-columns:1fr 1.04fr;border-radius:24px;overflow:hidden;box-shadow:0 14px 50px #05273912;background:white}
- .cdStart .csPhoto{background:linear-gradient(10deg,#061a2afb 2%,#061d30b5 52%,#081c2c20),url(/images/projects/carpet-gallery/office-carpet-crew.jpg) center/cover;color:white;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(22px,4vw,52px)}
+ .cdStart .csPhoto{background:linear-gradient(10deg,#061a2afb 2%,#061d30b5 52%,#081c2c20),url(/images/projects/carpet-gallery/office-carpet-crew.webp) center/cover;color:white;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(22px,4vw,52px)}
  .cdStart h1{color:white;font-size:clamp(32px,4vw,54px);line-height:1.06;font-weight:800;letter-spacing:-.045em;margin:14px 0}
  .cdStart p{line-height:1.5;margin:8px 0}
  .cdStart .csBox{padding:clamp(20px,3vw,40px);min-width:0}
