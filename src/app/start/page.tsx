@@ -18,7 +18,8 @@ export default function Start(){
  if(!field("fullName")||!field("location")||!choices.includes(service)||!/^\+?[0-9 ()-]+$/.test(field("phone"))||!/^\d{7,15}$/.test(field("phone").replace(/\D/g,""))){warn("Please check your name, phone number, service and area.");return}
  if(field("preferredContact")==="Email"&&!field("email")){warn("Enter an email address or choose phone or WhatsApp.");return}
  lock.current=true;setBusy(true);warn("");
- const key=ref.current||("GY-"+crypto.randomUUID().slice(0,8).toUpperCase());ref.current=key;
+ const internal=field("fullName")==="CDCS INTERNAL TEST"&&field("email")==="admin@cdcsincgy.com"&&field("phone").replace(/\D/g,"")==="5926252141";
+ const key=ref.current||((internal?"TEST-GY-":"GY-")+crypto.randomUUID().slice(0,8).toUpperCase());ref.current=key;
  const q=new URLSearchParams(location.search),src=q.get("utm_source")?.toLowerCase(),ch=src==="facebook"?"Facebook":src==="instagram"?"Instagram":src==="whatsapp"?"WhatsApp":src==="google"&&tag==="gbp_profile"?"Google Maps":inbound().origin;
  data.set("discovery",ch+" / "+tag);data.set("campaignCode",tag);data.set("reference",key);data.set("route","Website form");data.set("_subject","CDCS Request a Quote | "+key);
  try{
@@ -29,7 +30,7 @@ export default function Start(){
  }catch{warn("We couldn’t confirm delivery. Please WhatsApp us with reference "+key+" so we can check before you resubmit.");lock.current=false}
  finally{setBusy(false)}
  }
- useEffect(()=>{if(sent)trackEvent("generate_lead",{service,campaign:tag,form:"mobile_request"})},[sent,service,tag]);
+ useEffect(()=>{if(sent&&!sent.startsWith("TEST-"))trackEvent("generate_lead",{service,campaign:tag,form:"mobile_request"})},[sent,service,tag]);
  return <section className="cdStart">
  <style>{`
  .cdStart{background:#eef3f1;padding:clamp(24px,5vw,74px) 5% 90px;color:#0b2439}
