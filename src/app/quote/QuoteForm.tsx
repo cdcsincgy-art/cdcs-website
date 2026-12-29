@@ -72,6 +72,57 @@ function validate(data: FormData): Record<string, string> {
 }
 
 export function QuoteForm() {
+  const [entry,setEntry]=useState<string | null>(null);
+  useEffect(()=>{
+    const q=new URLSearchParams(location.search);
+    const ref=q.get("ref")||"";
+    const value=/^[a-f0-9]{24}$/.test(ref)?ref:q.get("book")==="1"?"":"standard";
+    requestAnimationFrame(()=>setEntry(value));
+  },[]);
+  if(entry===null)return <StandardForm/>;
+  return entry==="standard"?<StandardForm/>:<BookingRequest code={entry}/>;
+}
+
+function BookingRequest({code}:{code:string}){
+  const [busy,setBusy]=useState(false),[error,show]=useState(""),[done,finish]=useState("");
+  const lock=useRef(false),id=useRef("");
+  async function submit(e:FormEvent<HTMLFormElement>){
+    e.preventDefault();
+    if(lock.current)return;
+    lock.current=true;
+    setBusy(true);show("");
+    try{
+      const form=new FormData(e.currentTarget);
+      if(!id.current)id.current="GY-"+Array.from(crypto.getRandomValues(new Uint8Array(8)),n=>n.toString(16).padStart(2,"0")).join("").toUpperCase();
+      const res=await fetch("https://staff.cdcsincgy.com/quote-request",{
+        method:"POST",credentials:"omit",referrerPolicy:"no-referrer",headers:{"Content-Type":"text/plain"},
+        body:JSON.stringify({...Object.fromEntries(form),reference:id.current,frequency:"One-Time",campaignCode:"gy_mobile",discovery:code?"Referral / CDCS Rewards":"Other / Direct booking",referralCode:code||undefined})
+      });
+      if(res.status===400){show("Check your name, contact details and service location.");return;}
+      if(!res.ok||(await res.json()).reference!==id.current)throw Error();
+      finish(id.current);
+    }catch{show("We could not confirm receipt. Retry here or contact CDCS with reference "+id.current);}
+    finally{lock.current=false;setBusy(false);}
+  }
+  if(done)return <section role="status" className="rounded-2xl bg-navy-900 p-8 text-white"><h2 className="text-2xl font-bold">Request received</h2><p>{done}</p><p>We’ll confirm the scope and send your private quotation{code?" with the 10% promotion once the link is verified":""}. Your visit is pending confirmation.</p></section>;
+  const field="mt-2 w-full rounded-xl border border-slate-300 bg-white p-3 text-base text-slate-900";
+  return <form onSubmit={submit} className="grid gap-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <div className="rounded-xl bg-navy-900 p-6 text-white"><p className="font-bold text-accent-400">CDCS {code?"REWARDS":"GUYANA"}</p><h2 className="my-2 text-2xl font-bold">{code?"10% off your one-time service":"Request a one-time service"}</h2>
+      <p>{code?"New and returning customers qualify with a valid referral link. No minimum. One discount per booking. ":""}We’ll send you a quote before you confirm.</p></div>
+    <label>Full name<input className={field} required name="fullName" autoComplete="name" maxLength={100}/></label>
+    <label>Phone number<input className={field} required name="phone" type="tel" autoComplete="tel" maxLength={22}/></label>
+    <label>Email (required for email replies)<input className={field} name="email" type="email" maxLength={160}/></label>
+    <label>Reply by<select className={field} name="preferredContact"><option>WhatsApp</option><option>Phone call</option><option>Email</option></select></label>
+    <label>Service<select className={field} name="service" required defaultValue=""><option value="">Choose service</option>{["Office & janitorial cleaning","Deep cleaning","Carpet & upholstery","Post-construction cleaning","Fleet washing","Mobile detailing","Pressure washing","Floor care","Grounds maintenance","Other cleaning"].map(s=><option key={s}>{s}</option>)}</select></label>
+    <label>Service location<input className={field} required name="location" maxLength={100}/></label>
+    <label>What do you need and when?<textarea className={field} name="description" maxLength={700}/></label>
+    <p>By submitting, you agree that CDCS may contact you about this request.</p>
+    {error&&<p role="alert">{error}</p>}
+    <button className="rounded-xl bg-accent-500 p-4 font-bold text-navy-950" disabled={busy}>{busy?"Sending…":"Request my quote"}</button>
+  </form>;
+}
+
+function StandardForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [frequency, setFrequency] = useState<"One-Time" | "Recurring">("One-Time");
   const [fileName, setFileName] = useState<string>("");
