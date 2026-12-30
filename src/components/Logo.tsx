@@ -11,11 +11,10 @@ export function Logo({
   const isLight = variant === "light";
   return (
     <Link href="/" className="flex items-center gap-2.5 shrink-0">
-      {/* Official CDCS seal. It is black line art, so on dark surfaces it sits
-          on a white chip. The image is only scaled — never recoloured. */}
+      {/* Keep the original transparent seal legible on dark backgrounds. */}
       <span
         className={`flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full ${
-          isLight ? "bg-white p-[2px]" : ""
+          isLight ? "brightness-0 invert" : ""
         }`}
       >
         <picture>
