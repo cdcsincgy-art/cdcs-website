@@ -113,7 +113,7 @@ export const services: ServiceDefinition[] = [
     slug: "commercial-janitorial-cleaning",
     title: "Commercial & Janitorial Cleaning",
     shortDescription:
-      "Recurring professional cleaning programs for offices, commercial facilities, institutions, and organizations.",
+      "Scheduled janitorial services for offices and facilities in Guyana, with agreed cleaning tasks, supervision and service times.",
     category: "Commercial Cleaning",
     icon: "building",
     heroPlaceholderLabel: "Photo placeholder — office/janitorial cleaning crew in action",
@@ -256,12 +256,12 @@ export const services: ServiceDefinition[] = [
     slug: "carpet-cleaning",
     title: "Commercial Carpet Cleaning",
     shortDescription:
-      "Carpet extraction cleaning, spot and stain treatment, and scheduled maintenance for office, hotel, and public-building carpet.",
+      "Carpet steam cleaning, stain treatment and scheduled maintenance for offices, hotels and public buildings.",
     category: "Carpet Cleaning",
     icon: "carpet",
     heroPlaceholderLabel: "Photo placeholder — commercial carpet extraction in an office or hotel corridor",
     heroImage: "upholstery-extraction-cleaning-wand",
-    metaTitle: "Commercial Carpet Cleaning in Guyana | CDCS",
+    metaTitle: "Carpet Cleaning in Guyana | Extraction & Carpet Care | CDCS",
     seoTitleAbsolute: true,
     metaDescription:
       "Commercial carpet cleaning across Guyana — extraction cleaning, stain treatment, and maintenance programmes for offices, hotels, and public buildings.",
@@ -270,7 +270,7 @@ export const services: ServiceDefinition[] = [
     estimateServiceId: "carpet-cleaning",
     h1: "Commercial Carpet Cleaning in Guyana",
     intro:
-      "CDCS Inc. provides commercial carpet cleaning in Guyana for offices, hotels, government buildings, and commercial properties. From our base in Georgetown, our teams assess the carpet, treat traffic lanes and spots, and remove embedded soil using professional carpet extraction and rotary floor cleaning equipment — with the approach matched to the fibre, the level of soiling, and how quickly the area has to be back in use.",
+      "CDCS cleans carpets on site in Georgetown and across Guyana. For busy offices and hotel corridors, we assess the fibres and foot traffic before recommending hot-water extraction (often called carpet steam cleaning) or rotary cleaning. Tell us when the room needs to reopen so we can plan drying time.",
     overview: [
       "Carpet in a busy building takes in far more than routine vacuuming removes. Grit tracked in from car parks and roads works down into the pile and wears the fibres; spills, body oils, and airborne dust bind to them; and in Guyana's humid climate, carpet that stays damp after a spill or a leak can start to smell. Over time traffic lanes grey out, and the carpet looks older than it is.",
       "Commercial carpet cleaning deals with that build-up in a controlled way: dry soil is removed first, spots and lanes are pre-treated according to what caused them, and the carpet is then cleaned and rinsed so that residue is not left behind to attract new soil. Done on a schedule, it keeps carpet presentable and helps it last longer before replacement.",
@@ -515,14 +515,14 @@ export const services: ServiceDefinition[] = [
     category: "Pressure Washing",
     icon: "spray",
     heroPlaceholderLabel: "Photo placeholder — pressure washing a commercial walkway or building exterior",
-    metaTitle: "Commercial Pressure Washing in Guyana | CDCS",
+    metaTitle: "Pressure Washing in Guyana | Homes & Businesses | CDCS",
     seoTitleAbsolute: true,
     metaDescription:
-      "Commercial pressure washing in Georgetown and across Guyana — building exteriors, walls, concrete, walkways, and yards, with pressure matched to each surface.",
+      "Mobile pressure washing in Georgetown and across Guyana for driveways, walkways, boundary walls and commercial buildings. Send photos for a quote.",
     ctaTitle: "Request a Pressure Washing Site Assessment",
     audience: "commercial",
     estimateServiceId: "pressure-washing",
-    h1: "Commercial Pressure Washing in Guyana",
+    h1: "Pressure Washing in Guyana",
     benefits: [
       {
         title: "A maintained frontage",
@@ -1110,7 +1110,7 @@ export const services: ServiceDefinition[] = [
     ctaTitle: "Request an Upholstery Cleaning Quote",
     audience: "commercial",
     estimateServiceId: "upholstery-extraction",
-    h1: "Upholstery & Office Chair Cleaning in Guyana",
+    h1: "Upholstery & Steam Cleaning in Guyana",
     intro:
       "Fabric seating holds dust, body oils, spills, and stains that vacuuming cannot reach. CDCS Inc. provides upholstery cleaning and office chair cleaning in Guyana using hot-water extraction — the method most people call steam cleaning — for task and executive chairs, boardroom and reception seating, sofas, hospitality furniture, and vehicle seats, in Georgetown and across the country.",
     overview: [
