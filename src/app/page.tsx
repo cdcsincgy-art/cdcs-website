@@ -43,9 +43,9 @@ import { socialMetadata } from "@/lib/seo";
 // CDCS's own adopted policies; internal document numbers are NOT published.
 
 // Retain the existing commercial-cleaning search intent while adding institutional positioning.
-const HOME_TITLE = "Facilities Management & Industrial Cleaning in Guyana | CDCS Inc.";
+const HOME_TITLE = "Cleaning Services & Facilities Management in Guyana | CDCS";
 const HOME_DESCRIPTION =
-  "Local Content-registered Guyanese contractor for soft facilities management, industrial and commercial cleaning, janitorial programmes, fleet washing and grounds maintenance.";
+  "CDCS provides on-site cleaning services in Georgetown and across Guyana. Request janitorial, carpet, steam or pressure cleaning for your home or business.";
 
 export const metadata: Metadata = {
   title: { absolute: HOME_TITLE },
@@ -329,9 +329,12 @@ export default function HomePage() {
               title="Commercial & Industrial Cleaning Services"
             />
             <p className="max-w-2xl text-base leading-relaxed text-slate-600 lg:pb-1">
-              Core programmes for offices, facilities, fleets, and industrial sites — as one-time
-              projects or recurring contracts, each with a scope agreed in advance and a supervised
-              team on site.
+              Our mobile teams serve Georgetown and communities across Guyana. Choose{" "}
+              <Link className="font-semibold underline" href="/services/commercial-janitorial-cleaning/">scheduled janitorial services</Link>{" "}
+              for your workplace or request a one-time visit for{" "}
+              <Link className="font-semibold underline" href="/services/carpet-cleaning/">carpet cleaning</Link>,{" "}
+              <Link className="font-semibold underline" href="/services/upholstery-fabric-extraction/">steam cleaning for fabric seating</Link>{" "}
+              or <Link className="font-semibold underline" href="/services/pressure-washing/">exterior pressure washing</Link>.
             </p>
           </div>
 
