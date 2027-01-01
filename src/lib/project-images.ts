@@ -50,6 +50,38 @@ export interface ProjectCategory {
 const P = "/images/projects";
 
 const committedCategories: ProjectCategory[] = [
+  {
+    "slug": "deep-cleaning",
+    "title": "Residential Deep Cleaning",
+    "service": "deep-cleaning",
+    "blurb": "A kitchen and hallway from a CDCS home cleaning visit in Guyana.",
+    "images": [
+      {
+        "file": "/images/projects/deep-cleaning/home-kitchen-cleaning",
+        "width": 900,
+        "height": 1200,
+        "fallback": false,
+        "widths": [
+          480
+        ],
+        "alt": "A CDCS team member cleaning at a kitchen sink in a home with red cabinets.",
+        "caption": "Kitchen cleaning during a residential visit.",
+        "service": "deep-cleaning"
+      },
+      {
+        "file": "/images/projects/deep-cleaning/home-hallway-cleaning",
+        "width": 900,
+        "height": 1200,
+        "fallback": false,
+        "widths": [
+          480
+        ],
+        "alt": "Clear tiled hallway leading to a laundry area, with shoes arranged on racks along the wall.",
+        "caption": "The hallway after cleaning and organising.",
+        "service": "deep-cleaning"
+      }
+    ]
+  },
   {"slug":"carpet-cleaning","title":"Commercial Carpet Cleaning","service":"carpet-cleaning","blurb":"Carpet cleaning and maintenance in commercial spaces and corridors, with professional rotary cleaning equipment.","images":[{"file":"/images/projects/carpet-gallery/office-carpet-rotary-cleaning","width":900,"height":1200,"fallback":false,"widths":[480],"alt":"CDCS technician operating a rotary machine on beige office carpet while a colleague cleans near a desk.","caption":"Rotary carpet cleaning in a furnished office.","service":"carpet-cleaning"},{"file":"/images/projects/carpet-gallery/office-carpet-crew","width":900,"height":750,"fallback":false,"widths":[480],"alt":"Two CDCS technicians working with a rotary machine and a vacuum wand beside office windows.","caption":"Cleaning the carpet between office furniture and windows.","service":"carpet-cleaning"},{"file":"/images/projects/carpet-gallery/red-office-carpet-detail","width":888,"height":1110,"fallback":false,"widths":[480],"alt":"Two technicians cleaning red office carpet along a wall and around a desk.","caption":"Carpet care around desk edges and skirting boards.","service":"carpet-cleaning"},{"file":"/images/projects/carpet-gallery/commercial-carpet-rotary-machine","width":900,"height":1200,"fallback":false,"widths":[480],"alt":"A CDCS team member operating a rotary cleaning machine on dark commercial carpet.","caption":"Rotary machine cleaning on commercial carpet.","service":"carpet-cleaning"},{"file":"/images/projects/carpet-gallery/hospitality-corridor-patterned-carpet","width":900,"height":1200,"fallback":false,"widths":[480],"alt":"Patterned carpet in a modern corridor.","caption":"Patterned corridor carpet at a commercial site.","service":"carpet-cleaning"},{"file":"/images/projects/carpet-gallery/hospitality-corridor-carpet-team","width":900,"height":1200,"fallback":false,"widths":[480],"alt":"CDCS workers using cleaning equipment in a carpeted corridor.","caption":"Carpet cleaning work in a commercial corridor.","service":"carpet-cleaning"},{"file":"/images/projects/carpet-gallery/commercial-carpet-large-area-machine","width":900,"height":1200,"fallback":false,"widths":[480],"alt":"A CDCS worker operating a rotary machine on carpet in a large commercial space.","caption":"Machine carpet cleaning in a large commercial area.","service":"carpet-cleaning","heroForService":"carpet-cleaning","focus":"center 62%"},{"file":"/images/projects/carpet-gallery/hospitality-carpet-corridor-equipment","width":900,"height":1200,"fallback":false,"widths":[480],"alt":"Carpeted corridor with cleaning equipment and a cleaning-in-progress sign.","caption":"Carpet maintenance equipment at a commercial site.","service":"carpet-cleaning"}]},
   {
     slug: "commercial-janitorial-cleaning",
@@ -414,6 +446,7 @@ export function serviceGalleryImages(slug: string): ProjectImage[] {
  * to be shown uncropped, which the grid can't guarantee).
  */
 export const homepageProjectImages: ProjectImage[] = [
+  pick("home-kitchen-cleaning"),
   pick("commercial-window-cleaning-glass-facade"),
   pick("pressure-washing-commercial-building"),
   pick("fleet-washing-truck-covered-in-foam"),
