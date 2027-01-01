@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -157,6 +158,15 @@ export default function CredentialsPage() {
             </p>
           </div>
           <GcciMembership headingLevel="h3" />
+          <div id="clbd" className="mt-10 flex scroll-mt-32 flex-col gap-5 border-t border-slate-200 pt-10 sm:flex-row sm:items-center">
+            <Image src="/images/credentials/clbd.svg" width={83} height={80} alt="" className="shrink-0" />
+            <div>
+              <h2 className="text-xl font-semibold text-navy-900">CLBD Registration</h2>
+              <p className="mt-2 text-slate-600">
+                {siteConfig.companyName} is registered with the Centre for Local Business Development (CLBD).
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 

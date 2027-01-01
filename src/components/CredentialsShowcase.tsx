@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { IconArrowRight, IconExternal } from "@/components/icons";
 import { GcciLogo } from "@/components/GcciMembership";
@@ -30,12 +31,7 @@ const cardCls =
   "depth-panel relative flex h-full flex-col rounded-2xl border p-6 shadow-sm sm:p-7";
 const eyebrowCls = "text-[11px] font-bold uppercase tracking-[0.18em] text-brand-600";
 
-/**
- * The three corporate credentials side by side: GCCI membership (with the
- * official GCCI logo), Local Content registration (with a preview of the
- * official certificate), and years of operation. Only real documents and the
- * GCCI's own logo are shown — no invented badges or seals.
- */
+/** Corporate credentials and operating history. */
 export function CredentialsShowcase({
   headingLevel = "h3",
   className = "",
@@ -54,7 +50,7 @@ export function CredentialsShowcase({
       : "";
 
   return (
-    <ul data-reveal="stagger" className={`grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6 ${className}`}>
+    <ul data-reveal="stagger" className={`grid gap-4 md:grid-cols-2 xl:grid-cols-4 lg:gap-6 ${className}`}>
       {/* GCCI — the whole card links to CDCS's official directory listing. */}
       <li>
         <a
@@ -63,7 +59,7 @@ export function CredentialsShowcase({
           rel="noopener noreferrer"
           className={`${cardCls} group border-slate-200 bg-white transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-navy-900/20 hover:shadow-lg hover:shadow-navy-900/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600`}
         >
-          <div className="flex flex-col items-start gap-4 sm:flex-row sm:gap-5 md:flex-col md:gap-4 xl:flex-row xl:gap-5">
+          <div className="flex flex-col items-start gap-4 sm:flex-row sm:gap-5 md:flex-col md:gap-4 ">
             <GcciLogo className="h-16 w-auto shrink-0 sm:h-20" />
             <div className="min-w-0">
               <p className={eyebrowCls}>Chamber Membership</p>
@@ -142,8 +138,22 @@ export function CredentialsShowcase({
         </div>
       </li>
 
+      <li>
+        <Link href="/credentials/#clbd" className={`${cardCls} border-slate-200 bg-white transition-shadow hover:shadow-lg`}>
+          <Image src="/images/credentials/clbd.svg" alt="" width={83} height={80} className="mb-4 h-16 w-auto self-start sm:h-20" />
+          <p className={eyebrowCls}>Business Registration</p>
+          <Heading className="mt-1.5 text-lg font-semibold leading-snug text-navy-900">CLBD Registered</Heading>
+          <p className="mt-4 flex-1 text-sm leading-relaxed text-slate-600">
+            Registered with the Centre for Local Business Development.
+          </p>
+          <span className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-brand-600">
+            Registration details <IconArrowRight className="h-4 w-4" />
+          </span>
+        </Link>
+      </li>
+
       {/* Years of operation — plain typography, no badge. */}
-      <li className="md:col-span-2 lg:col-span-1">
+      <li>
         <div className={`${cardCls} overflow-hidden border-navy-900 bg-navy-950 text-white`}>
           <div aria-hidden className="pointer-events-none absolute inset-0 parallax-bg bg-grid-dark opacity-50" />
           <div className="relative flex flex-1 flex-col">
